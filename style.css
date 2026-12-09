@@ -433,12 +433,11 @@ section[id] {
   border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: 1fr;
-  overflow: hidden;
 }
 
 .metric-item,
 .metric-comparison {
-  padding: 20px;
+  padding: 22px 20px;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -1052,6 +1051,7 @@ section[id] {
   .form-intro {
     position: sticky;
     top: 100px;
+    align-self: start;
     padding-top: 8px;
   }
 }
