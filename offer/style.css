@@ -1,0 +1,1221 @@
+/* ==========================================================================
+   PayLTR Partneraanbod — Stijlblad (plain CSS, mobiel-eerst & responsive)
+   ========================================================================== */
+
+:root {
+  /* Primaire PayLTR-blauw (rond #3366FF, afgestemd op het logo) */
+  --color-primary: #3164fc;
+  --color-primary-hover: #2452de;
+  --color-primary-soft: #eef3ff;
+  --color-primary-border: #d4e0ff;
+
+  /* Donkere typografie & oppervlakken */
+  --color-navy: #0b1b3a;
+  --color-text: #1b2a47;
+  --color-text-muted: #52617d;
+  --color-white: #ffffff;
+  --color-bg-subtle: #f5f7fc;
+  --color-border: #e1e7f3;
+
+  /* Statuskleuren */
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-success: #0f766e;
+  --color-success-bg: #ecfdf5;
+
+  /* Schaal & stramien */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --container-max: 1180px;
+  --header-height: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 12px 32px rgba(11, 27, 58, 0.06);
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+/* ==========================================================================
+   1. Header (blauw vlak zodat het wit-op-blauwe logo naadloos aansluit)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--color-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding-block: 8px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.brand-link:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Strakke uitsnede rond het horizontale woordmerk in payltr-logo.png (1080x1350) */
+.brand-logo-frame {
+  position: relative;
+  display: block;
+  width: 108px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.brand-logo {
+  position: absolute;
+  width: 172px;
+  height: 215px;
+  max-width: none;
+  left: -30px;
+  top: -89px;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-block: 6px;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-white);
+  border-bottom-color: rgba(255, 255, 255, 0.78);
+}
+
+.nav-link:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* ==========================================================================
+   Knoppen
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-header {
+  padding: 8px 12px;
+  min-height: 40px;
+  font-size: 0.8125rem;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+}
+
+.btn-header:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.btn-header:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(49, 100, 252, 0.24);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-lg {
+  padding: 13px 24px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.btn-submit {
+  width: 100%;
+}
+
+/* ==========================================================================
+   2. Hero
+   ========================================================================== */
+
+.hero {
+  background-color: var(--color-bg-subtle);
+  padding-block: 36px 48px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.9375rem, 4.1vw, 3.0625rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.hero-subline {
+  margin-top: 16px;
+  font-size: 1.03125rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 54ch;
+}
+
+.hero-actions {
+  margin-top: 24px;
+}
+
+.hero-actions .btn-lg {
+  width: 100%;
+}
+
+.trust-line {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Voorbeeldkaart rechts in hero */
+.hero-preview {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: 0;
+}
+
+.preview-eyebrow {
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mock-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.mock-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mock-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.mock-card-context {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.mock-amount-block {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mock-amount-label {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.mock-amount {
+  margin-top: 4px;
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-specs {
+  margin-top: 12px;
+}
+
+.mock-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 9px;
+  border-bottom: 1px solid #f0f3fa;
+  font-size: 0.875rem;
+}
+
+.mock-spec-row:last-child {
+  border-bottom: 0;
+}
+
+.mock-spec-row dt {
+  color: var(--color-text-muted);
+}
+
+.mock-spec-row dd {
+  font-weight: 600;
+  color: var(--color-navy);
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-cta {
+  margin-top: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: #eef2f9;
+  color: #6b7892;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.mock-caption {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   3. Kerncijfers & vergelijkingsstrook
+   ========================================================================== */
+
+.metrics-strip {
+  margin-top: 36px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+}
+
+.metric-item,
+.metric-comparison {
+  padding: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.metric-comparison:last-child {
+  border-bottom: 0;
+}
+
+.metric-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.metric-comparison {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.metric-comparison p + p {
+  margin-top: 6px;
+}
+
+.metric-comparison strong {
+  color: var(--color-navy);
+}
+
+/* ==========================================================================
+   Algemene sectie-opbouw
+   ========================================================================== */
+
+.section {
+  padding-block: 52px;
+}
+
+.section-tight-top {
+  padding-top: 8px;
+}
+
+.section-white {
+  background-color: var(--color-white);
+}
+
+.section-subtle {
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+  text-wrap: balance;
+}
+
+.section-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   4. Aanbod voor de eerste 10 partners (highlight box)
+   ========================================================================== */
+
+.offer-highlight {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.offer-eyebrow {
+  color: #93b4ff;
+  margin-bottom: 8px;
+}
+
+.offer-highlight h2 {
+  color: var(--color-white);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-highlight p {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1rem;
+  max-width: 56ch;
+}
+
+.offer-action {
+  flex-shrink: 0;
+}
+
+.offer-action .btn-lg {
+  width: 100%;
+}
+
+/* ==========================================================================
+   5. In drie stappen live
+   ========================================================================== */
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-bottom: 24px;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps-grid,
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.step-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-navy);
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   6. Twee doelgroepblokken naast elkaar
+   ========================================================================== */
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.audience-card {
+  padding: 24px 22px;
+}
+
+.audience-card .icon-box {
+  margin-bottom: 16px;
+}
+
+.audience-card h2 {
+  font-size: 1.3125rem;
+  line-height: 1.25;
+}
+
+.audience-card p {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   7. Waarom platforms dit doen
+   ========================================================================== */
+
+.section-header-stack {
+  margin-bottom: 24px;
+}
+
+.benefit-card .icon-box {
+  margin-bottom: 16px;
+}
+
+.section-cta-bar {
+  margin-top: 28px;
+}
+
+.section-cta-bar .btn-lg {
+  width: 100%;
+}
+
+/* ==========================================================================
+   8. Formuliersectie
+   ========================================================================== */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-lead {
+  margin-top: 12px;
+  font-size: 1.03125rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 48ch;
+}
+
+.form-highlights {
+  margin-top: 20px;
+  padding-left: 18px;
+  color: var(--color-text);
+  display: grid;
+  gap: 10px;
+  font-size: 0.96875rem;
+}
+
+.form-highlights li::marker {
+  color: var(--color-primary);
+}
+
+.form-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 16px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.required-mark {
+  color: var(--color-primary);
+}
+
+.optional-label {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.field-group input[type="text"],
+.field-group input[type="email"],
+.field-group select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-navy);
+  background-color: var(--color-white);
+  border: 1px solid #c9d4e8;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(49, 100, 252, 0.16);
+}
+
+.field-group.has-error input,
+.field-group.has-error select {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.field-error {
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-error);
+  min-height: 0;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.checkbox-group {
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5;
+  color: var(--color-text) !important;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-alert {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.form-alert-error {
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error);
+}
+
+.form-footnote {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.form-success {
+  text-align: center;
+  padding-block: 20px;
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  margin-inline: auto;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.form-success h3 {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+.form-success p {
+  margin-top: 10px;
+  margin-bottom: 24px;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   9. Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-white);
+  padding-block: 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-brand {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.footer-brand a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.footer-brand a:hover {
+  text-decoration: underline;
+}
+
+.footer-disclaimer {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Responsive breekpunten:
+   - >= 440px: Grote telefoons
+   - >= 640px: Tablet portrait (640px – 959px, bijv. 768px)
+   - >= 960px: Tablet landscape & Laptop (960px – 1199px, bijv. 1024px)
+   - >= 1200px: Ruime laptop & Desktop (1280px – 1440px+)
+   ========================================================================== */
+
+@media (min-width: 440px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .brand-logo-frame {
+    width: 120px;
+    height: 36px;
+  }
+
+  .brand-logo {
+    width: 192px;
+    height: 240px;
+    left: -34px;
+    top: -100px;
+  }
+
+  .btn-header {
+    padding: 9px 16px;
+    font-size: 0.875rem;
+  }
+
+  .hero-actions .btn-lg,
+  .offer-action .btn-lg,
+  .section-cta-bar .btn-lg {
+    width: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .header-inner {
+    min-height: var(--header-height);
+    padding-block: 10px;
+  }
+
+  .brand-logo-frame {
+    width: 130px;
+    height: 38px;
+  }
+
+  .brand-logo {
+    width: 206px;
+    height: 258px;
+    left: -36px;
+    top: -107px;
+  }
+
+  .btn-header {
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+  }
+
+  .hero {
+    padding-block: 48px 56px;
+  }
+
+  .mock-card {
+    padding: 24px;
+  }
+
+  .mock-spec-row {
+    font-size: 0.9375rem;
+  }
+
+  /* Tablet: strakke 2x2 indeling voor kerncijfers */
+  .metrics-strip {
+    margin-top: 44px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric-item,
+  .metric-comparison {
+    padding: 24px;
+  }
+
+  .metric-item:nth-child(odd) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .metric-item:nth-child(3) {
+    border-bottom: 0;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-tight-top {
+    padding-top: 8px;
+  }
+
+  .offer-highlight {
+    padding: 32px 34px;
+  }
+
+  /* Tablet: 2 kolommen voor doelgroepen naast elkaar */
+  .audience-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Tablet: 2 kolommen voor 3-kaarts-secties waarbij kaart 3 netjes breed aansluit */
+  .steps-grid,
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .steps-grid .card:last-child,
+  .benefits-grid .card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-card {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 960px) {
+  .site-nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  .hero {
+    padding-block: 56px 64px;
+  }
+
+  /* Laptop: uitgebalanceerde 2-koloms hero zonder krappe tekstregels */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 40px;
+  }
+
+  .hero-preview {
+    max-width: none;
+  }
+
+  .mock-spec-row {
+    font-size: 0.875rem;
+  }
+
+  /* Laptop: 4-koloms kerncijferstrook */
+  .metrics-strip {
+    margin-top: 48px;
+    grid-template-columns: 0.85fr 1fr 1.15fr 1.4fr;
+  }
+
+  .metric-item,
+  .metric-comparison {
+    padding: 24px 20px;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .metric-item:nth-child(3) {
+    border-bottom: 0;
+  }
+
+  .metric-comparison:last-child {
+    border-right: 0;
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+  .section-tight-top {
+    padding-top: 8px;
+  }
+
+  .offer-highlight {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 36px 40px;
+  }
+
+  /* Laptop & desktop: 3 gelijke kolommen */
+  .steps-grid,
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .steps-grid .card:last-child,
+  .benefits-grid .card:last-child {
+    grid-column: auto;
+  }
+
+  .audience-grid {
+    gap: 24px;
+  }
+
+  .audience-card {
+    padding: 32px 28px;
+  }
+
+  .form-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+  }
+
+  .form-intro {
+    padding-top: 10px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .site-nav {
+    gap: 32px;
+  }
+
+  .hero {
+    padding-block: 68px 72px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 56px;
+  }
+
+  .mock-card {
+    padding: 26px;
+  }
+
+  .mock-spec-row {
+    font-size: 0.9375rem;
+  }
+
+  .metrics-strip {
+    margin-top: 56px;
+  }
+
+  .metric-item,
+  .metric-comparison {
+    padding: 26px 28px;
+  }
+
+  .section {
+    padding-block: 80px;
+  }
+
+  .section-tight-top {
+    padding-top: 8px;
+  }
+
+  .steps-grid,
+  .benefits-grid {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 26px;
+  }
+
+  .audience-card {
+    padding: 36px 32px;
+  }
+
+  .form-layout {
+    gap: 52px;
+  }
+
+  .form-card {
+    padding: 36px;
+  }
+}
