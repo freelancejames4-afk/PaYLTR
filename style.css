@@ -3,8 +3,8 @@
    ========================================================================== */
 
 :root {
-  /* Primaire PayLTR-blauw (rond #3366FF, afgestemd op het logo) */
-  --color-primary: #3164fc;
+  /* Primaire PayLTR-blauw */
+  --color-primary: #3366ff;
   --color-primary-hover: #2452de;
   --color-primary-soft: #eef3ff;
   --color-primary-border: #d4e0ff;
@@ -138,23 +138,11 @@ section[id] {
   outline-color: var(--color-white);
 }
 
-/* Strakke uitsnede rond het horizontale woordmerk in payltr-logo.png (1080x1350) */
-.brand-logo-frame {
-  position: relative;
-  display: block;
-  width: 108px;
-  height: 32px;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
+/* Transparant PayLTR-logo zonder rechthoekige achtergrond */
 .brand-logo {
-  position: absolute;
-  width: 172px;
-  height: 215px;
-  max-width: none;
-  left: -30px;
-  top: -89px;
+  display: block;
+  height: 32px;
+  width: auto;
 }
 
 .site-nav {
@@ -304,6 +292,13 @@ section[id] {
   gap: 6px 8px;
   font-size: 0.875rem;
   font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.hero-note {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--color-text-muted);
 }
 
@@ -943,16 +938,8 @@ section[id] {
     padding-inline: 24px;
   }
 
-  .brand-logo-frame {
-    width: 120px;
-    height: 36px;
-  }
-
   .brand-logo {
-    width: 192px;
-    height: 240px;
-    left: -34px;
-    top: -100px;
+    height: 35px;
   }
 
   .btn-header {
@@ -977,16 +964,8 @@ section[id] {
     padding-block: 10px;
   }
 
-  .brand-logo-frame {
-    width: 130px;
-    height: 38px;
-  }
-
   .brand-logo {
-    width: 206px;
-    height: 258px;
-    left: -36px;
-    top: -107px;
+    height: 38px;
   }
 
   .btn-header {
@@ -995,7 +974,7 @@ section[id] {
   }
 
   .hero {
-    padding-block: 48px 56px;
+    padding-block: 42px 48px;
   }
 
   .mock-card {
@@ -1008,7 +987,7 @@ section[id] {
 
   /* Tablet: strakke 2x2 indeling voor kerncijfers */
   .metrics-strip {
-    margin-top: 44px;
+    margin-top: 40px;
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1026,11 +1005,11 @@ section[id] {
   }
 
   .section {
-    padding-block: 64px;
+    padding-block: 54px;
   }
 
   .section-tight-top {
-    padding-top: 8px;
+    padding-top: 6px;
   }
 
   .offer-highlight {
@@ -1064,14 +1043,28 @@ section[id] {
   }
 }
 
+@media (min-width: 901px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+  }
+
+  .form-intro {
+    position: sticky;
+    top: 100px;
+    padding-top: 8px;
+  }
+}
+
 @media (min-width: 960px) {
   .site-nav {
     display: flex;
     gap: 24px;
   }
 
+  /* Desktop: ca. 30% minder verticale ruimte tussen header, hero en secties */
   .hero {
-    padding-block: 56px 64px;
+    padding-block: 38px 44px;
   }
 
   /* Laptop: uitgebalanceerde 2-koloms hero zonder krappe tekstregels */
@@ -1090,13 +1083,13 @@ section[id] {
 
   /* Laptop: 4-koloms kerncijferstrook */
   .metrics-strip {
-    margin-top: 48px;
+    margin-top: 34px;
     grid-template-columns: 0.85fr 1fr 1.15fr 1.4fr;
   }
 
   .metric-item,
   .metric-comparison {
-    padding: 24px 20px;
+    padding: 22px 20px;
     border-bottom: 0;
     border-right: 1px solid var(--color-border);
   }
@@ -1114,11 +1107,11 @@ section[id] {
   }
 
   .section {
-    padding-block: 72px;
+    padding-block: 50px;
   }
 
   .section-tight-top {
-    padding-top: 8px;
+    padding-top: 6px;
   }
 
   .offer-highlight {
@@ -1126,7 +1119,7 @@ section[id] {
     align-items: center;
     justify-content: space-between;
     gap: 36px;
-    padding: 36px 40px;
+    padding: 34px 38px;
   }
 
   /* Laptop & desktop: 3 gelijke kolommen */
@@ -1148,15 +1141,6 @@ section[id] {
   .audience-card {
     padding: 32px 28px;
   }
-
-  .form-layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 40px;
-  }
-
-  .form-intro {
-    padding-top: 10px;
-  }
 }
 
 @media (min-width: 1200px) {
@@ -1165,7 +1149,7 @@ section[id] {
   }
 
   .hero {
-    padding-block: 68px 72px;
+    padding-block: 44px 50px;
   }
 
   .hero-grid {
@@ -1182,20 +1166,20 @@ section[id] {
   }
 
   .metrics-strip {
-    margin-top: 56px;
+    margin-top: 38px;
   }
 
   .metric-item,
   .metric-comparison {
-    padding: 26px 28px;
+    padding: 24px 28px;
   }
 
   .section {
-    padding-block: 80px;
+    padding-block: 56px;
   }
 
   .section-tight-top {
-    padding-top: 8px;
+    padding-top: 6px;
   }
 
   .steps-grid,
