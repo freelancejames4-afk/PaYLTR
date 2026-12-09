@@ -255,9 +255,9 @@ section[id] {
 }
 
 .hero-content h1 {
-  font-size: clamp(1.9375rem, 4.1vw, 3.0625rem);
+  font-size: clamp(1.5rem, 2.45vw, 2.1875rem);
   font-weight: 700;
-  line-height: 1.13;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--color-navy);
   text-wrap: balance;
@@ -1153,8 +1153,8 @@ section[id] {
   }
 
   .hero-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 48px;
   }
 
   .mock-card {
