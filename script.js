@@ -10,7 +10,7 @@
  * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (laat leeg tot live)
  * - GA4_ID: Google Analytics 4 Measurement ID (bijv. G-XXXXXXXXXX, laat leeg tot live)
  */
-const N8N_WEBHOOK_URL = 'https://N8N_WEBHOOK_URL';
+const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://BOOKING_URL';
 const PRIVACY_URL = 'https://PRIVACY_URL';
 const LINKEDIN_PARTNER_ID = '';
