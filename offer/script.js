@@ -27,6 +27,11 @@ const GA4_ID = '';
     return true;
   }
 
+  function isRealWebUrl(value, placeholderToken) {
+    if (!isConfiguredValue(value, placeholderToken)) return false;
+    return /^https?:\/\/.+/i.test(value.trim());
+  }
+
   // Tracking-snippets activeren zodra de ID's zijn ingevuld
   function initAnalytics() {
     if (isConfiguredValue(GA4_ID, 'GA4_ID')) {
@@ -83,16 +88,26 @@ const GA4_ID = '';
     }
   }
 
+  function updateBookingSection() {
+    var bookingContainer = document.getElementById('booking-container');
+    var bookingLink = document.getElementById('booking-link');
+    var hasBookingUrl = isRealWebUrl(BOOKING_URL, 'BOOKING_URL');
+
+    if (bookingContainer) {
+      bookingContainer.hidden = !hasBookingUrl;
+    }
+    if (bookingLink && hasBookingUrl) {
+      bookingLink.href = BOOKING_URL.trim();
+    }
+  }
+
   function bindPlaceholderLinks() {
     var privacyLink = document.getElementById('privacy-link');
-    if (privacyLink && isConfiguredValue(PRIVACY_URL, 'PRIVACY_URL')) {
-      privacyLink.href = PRIVACY_URL;
+    if (privacyLink && isRealWebUrl(PRIVACY_URL, 'PRIVACY_URL')) {
+      privacyLink.href = PRIVACY_URL.trim();
     }
 
-    var bookingLink = document.getElementById('booking-link');
-    if (bookingLink && isConfiguredValue(BOOKING_URL, 'BOOKING_URL')) {
-      bookingLink.href = BOOKING_URL;
-    }
+    updateBookingSection();
   }
 
   function setFieldError(fieldId, message) {
@@ -208,13 +223,7 @@ const GA4_ID = '';
     form.hidden = true;
     successPanel.hidden = false;
     trackConversion();
-
-    if (isConfiguredValue(BOOKING_URL, 'BOOKING_URL')) {
-      var bookingLink = document.getElementById('booking-link');
-      if (bookingLink) {
-        bookingLink.href = BOOKING_URL;
-      }
-    }
+    updateBookingSection();
   }
 
   function initForm() {
