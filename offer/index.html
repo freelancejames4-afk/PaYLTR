@@ -22,13 +22,20 @@
       </a>
 
       <nav class="site-nav" aria-label="Page navigation">
-        <a href="#problem" class="nav-link">Problem</a>
-        <a href="#solution" class="nav-link">Solution</a>
-        <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#value" class="nav-link">Value</a>
+        <a href="#problem" class="nav-link" data-i18n="nav.problem">Problem</a>
+        <a href="#solution" class="nav-link" data-i18n="nav.solution">Solution</a>
+        <a href="#how-it-works" class="nav-link" data-i18n="nav.howItWorks">How it works</a>
+        <a href="#value" class="nav-link" data-i18n="nav.value">Value</a>
       </nav>
 
-      <a href="#pilot-form" class="btn btn-header header-cta" id="header-cta">Plan a pilot call</a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="nl" aria-pressed="false">NL</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a href="#pilot-form" class="btn btn-header header-cta" id="header-cta" data-i18n="header.cta">Plan a pilot call</a>
+      </div>
     </div>
   </header>
 
@@ -39,28 +46,28 @@
       <div class="container hero-container">
         <div class="hero-grid">
           <div class="hero-content">
-            <h1>You process the payment. <span class="text-primary">Now own what follows.</span></h1>
-            <p class="hero-subline">Offer your B2B merchants working capital inside your product. A new revenue line, without building a lending business.</p>
+            <h1><span data-i18n="hero.headlineLead">You process the payment.</span> <span class="text-primary" data-i18n="hero.headlineAccent">Now own what follows.</span></h1>
+            <p class="hero-subline" data-i18n="hero.subhead">Offer your B2B merchants working capital inside your product. A new revenue line, without building a lending business.</p>
 
             <div class="hero-actions">
-              <a href="#pilot-form" class="btn btn-primary btn-lg">Plan a pilot call</a>
-              <a href="#pilot-form" id="hero-guide-link" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" hidden>Get the partner guide</a>
+              <a href="#pilot-form" class="btn btn-primary btn-lg" data-i18n="hero.ctaPrimary">Plan a pilot call</a>
+              <a href="#pilot-form" id="hero-guide-link" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" hidden data-i18n="hero.ctaGuide">Get the partner guide</a>
             </div>
 
             <p class="trust-line">
-              <span>Built for Dutch SMEs</span>
+              <span data-i18n="hero.trust1">Built for Dutch SMEs</span>
               <span aria-hidden="true">·</span>
-              <span>Up to EUR 500k</span>
+              <span data-i18n="hero.trust2">Up to EUR 500k</span>
               <span aria-hidden="true">·</span>
-              <span>Typical decision in 24 hours</span>
+              <span data-i18n="hero.trust3">Typical decision in 24 hours</span>
             </p>
           </div>
 
-          <div class="hero-visual" aria-label="Animated preview showing a payment arriving, a working capital offer appearing, and partner revenue share">
+          <div class="hero-visual" id="hero-visual" aria-label="Animated preview showing a payment arriving, a working capital offer appearing, and partner revenue share">
             <div class="stage-frame">
               <div class="stage-topbar">
-                <span class="stage-product-label">Merchant dashboard</span>
-                <span class="stage-context">Embedded workflow</span>
+                <span class="stage-product-label" data-i18n="card.dashboard">Merchant dashboard</span>
+                <span class="stage-context" data-i18n="card.context">Embedded workflow</span>
               </div>
 
               <!-- Step 1: Payment arrives -->
@@ -73,24 +80,24 @@
                     </svg>
                   </span>
                   <div>
-                    <div class="loop-title">Payment processed</div>
-                    <div class="loop-meta">B2B merchant settlement</div>
+                    <div class="loop-title" data-i18n="card.paymentTitle">Payment processed</div>
+                    <div class="loop-meta" data-i18n="card.paymentMeta">B2B merchant settlement</div>
                   </div>
                 </div>
-                <div class="loop-badge-status">Settled</div>
+                <div class="loop-badge-status" data-i18n="card.paymentBadge">Settled</div>
               </div>
 
               <!-- Step 2: Offer card slides in -->
               <div class="loop-card loop-offer">
                 <div class="loop-offer-header">
-                  <span class="loop-offer-eyebrow">Contextual offer</span>
-                  <span class="loop-offer-decision">Typical decision in 24 hours</span>
+                  <span class="loop-offer-eyebrow" data-i18n="card.offerEyebrow">Contextual offer</span>
+                  <span class="loop-offer-decision" data-i18n="card.offerDecision">Typical decision in 24 hours</span>
                 </div>
-                <div class="loop-offer-title">Working capital up to EUR 500k</div>
+                <div class="loop-offer-title" data-i18n="card.offerTitle">Working capital up to EUR 500k</div>
                 <div class="loop-offer-specs">
-                  <span>Up to 120 days' deferral</span>
+                  <span data-i18n="card.offerSpec1">Up to 120 days' deferral</span>
                   <span aria-hidden="true">·</span>
-                  <span>No personal guarantee</span>
+                  <span data-i18n="card.offerSpec2">No personal guarantee</span>
                 </div>
               </div>
 
@@ -104,11 +111,11 @@
                     </svg>
                   </span>
                   <div>
-                    <div class="loop-revenue-title">+ revenue share</div>
-                    <div class="loop-meta">10% to 20% of PayLTR's net revenue</div>
+                    <div class="loop-revenue-title" data-i18n="card.revenueTitle">+ revenue share</div>
+                    <div class="loop-meta" data-i18n="card.revenueMeta">10% to 20% of PayLTR's net revenue</div>
                   </div>
                 </div>
-                <div class="loop-revenue-tag">Funded</div>
+                <div class="loop-revenue-tag" data-i18n="card.revenueBadge">Funded</div>
               </div>
             </div>
           </div>
@@ -122,15 +129,15 @@
         <div class="proof-grid">
           <div class="proof-card reveal">
             <div class="proof-stat" data-count-prefix="~" data-count-to="4" data-count-decimals="0" data-count-suffix="%">~4%</div>
-            <p class="proof-text">~4% payments revenue growth a year to 2030, against 7% over the past ten years (McKinsey, 2026)</p>
+            <p class="proof-text" data-i18n="proof.stat1Text">~4% payments revenue growth a year to 2030, against 7% over the past ten years (McKinsey, 2026)</p>
           </div>
           <div class="proof-card reveal">
             <div class="proof-stat" data-count-prefix="" data-count-to="44" data-count-decimals="0" data-count-suffix="%">44%</div>
-            <p class="proof-text">44% of merchants switched or added a PSP in five years (BCG, 2026)</p>
+            <p class="proof-text" data-i18n="proof.stat2Text">44% of merchants switched or added a PSP in five years (BCG, 2026)</p>
           </div>
           <div class="proof-card reveal">
             <div class="proof-stat" data-count-prefix="" data-count-to="25.3" data-count-decimals="1" data-count-suffix="%">25.3%</div>
-            <p class="proof-text">25.3% of Dutch invoices paid late in 2025 (Altares)</p>
+            <p class="proof-text" data-i18n="proof.stat3Text">25.3% of Dutch invoices paid late in 2025 (Altares)</p>
           </div>
         </div>
       </div>
@@ -140,7 +147,7 @@
     <section class="section section-subtle" id="problem">
       <div class="container">
         <div class="section-header reveal">
-          <h2>Your merchants' problems start after the payment.</h2>
+          <h2 data-i18n="problem.heading">Your merchants' problems start after the payment.</h2>
         </div>
 
         <div class="bento-grid">
@@ -151,7 +158,7 @@
                 <polyline points="17 18 23 18 23 12"></polyline>
               </svg>
             </span>
-            <h3>Margins on payments are thinning</h3>
+            <h3 data-i18n="problem.card1">Margins on payments are thinning</h3>
           </article>
 
           <article class="card bento-wide hover-lift reveal">
@@ -163,7 +170,7 @@
                 <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
               </svg>
             </span>
-            <h3>Merchants can switch provider with little effort</h3>
+            <h3 data-i18n="problem.card2">Merchants can switch provider with little effort</h3>
           </article>
 
           <article class="card bento-third hover-lift reveal">
@@ -174,7 +181,7 @@
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
             </span>
-            <h3>Little help for what follows the payment</h3>
+            <h3 data-i18n="problem.card3">Little help for what follows the payment</h3>
           </article>
 
           <article class="card bento-third hover-lift reveal">
@@ -185,7 +192,7 @@
                 <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
               </svg>
             </span>
-            <h3>Payment data sits unused</h3>
+            <h3 data-i18n="problem.card4">Payment data sits unused</h3>
           </article>
 
           <article class="card bento-third hover-lift reveal">
@@ -197,7 +204,7 @@
                 <rect x="3" y="14" width="7" height="7"></rect>
               </svg>
             </span>
-            <h3>One cash advance does not fit every merchant</h3>
+            <h3 data-i18n="problem.card5">One cash advance does not fit every merchant</h3>
           </article>
         </div>
       </div>
@@ -207,7 +214,7 @@
     <section class="section section-white" id="solution">
       <div class="container">
         <div class="section-header reveal">
-          <h2>Turn payment data into financing.</h2>
+          <h2 data-i18n="solution.heading">Turn payment data into financing.</h2>
         </div>
 
         <div class="three-col-grid">
@@ -221,8 +228,8 @@
                 </svg>
               </span>
             </div>
-            <h3>A new revenue line.</h3>
-            <p>Earn 10% to 20% of PayLTR's net revenue on the loans you source.</p>
+            <h3 data-i18n="solution.card1Title">A new revenue line.</h3>
+            <p data-i18n="solution.card1Body">Earn 10% to 20% of PayLTR's net revenue on the loans you source.</p>
           </article>
 
           <article class="card hover-lift reveal">
@@ -237,8 +244,8 @@
                 </svg>
               </span>
             </div>
-            <h3>Merchants who stay.</h3>
-            <p>Help at the moment cash gets tight, inside your product.</p>
+            <h3 data-i18n="solution.card2Title">Merchants who stay.</h3>
+            <p data-i18n="solution.card2Body">Help at the moment cash gets tight, inside your product.</p>
           </article>
 
           <article class="card hover-lift reveal">
@@ -250,17 +257,17 @@
                 </svg>
               </span>
             </div>
-            <h3>No lending operation.</h3>
-            <p>PayLTR runs the workflow. A licensed capital partner funds and decides.</p>
+            <h3 data-i18n="solution.card3Title">No lending operation.</h3>
+            <p data-i18n="solution.card3Body">PayLTR runs the workflow. A licensed capital partner funds and decides.</p>
           </article>
         </div>
 
         <div class="product-line-bar reveal">
-          <span>Up to 120 days' deferral</span>
+          <span data-i18n="solution.product1">Up to 120 days' deferral</span>
           <span aria-hidden="true">·</span>
-          <span>Up to EUR 500k</span>
+          <span data-i18n="solution.product2">Up to EUR 500k</span>
           <span aria-hidden="true">·</span>
-          <span>No personal guarantee</span>
+          <span data-i18n="solution.product3">No personal guarantee</span>
         </div>
       </div>
     </section>
@@ -269,7 +276,7 @@
     <section class="section section-subtle" id="how-it-works">
       <div class="container">
         <div class="section-header reveal">
-          <h2>Live in three steps.</h2>
+          <h2 data-i18n="how.heading">Live in three steps.</h2>
         </div>
 
         <div class="steps-wrapper" id="steps-progress">
@@ -280,20 +287,20 @@
           <div class="three-col-grid steps-grid">
             <article class="card step-card hover-lift reveal">
               <div class="step-node">1</div>
-              <h3>Integrate once.</h3>
-              <p>Embedded widget or API.</p>
+              <h3 data-i18n="how.step1Title">Integrate once.</h3>
+              <p data-i18n="how.step1Body">Embedded widget or API.</p>
             </article>
 
             <article class="card step-card hover-lift reveal">
               <div class="step-node">2</div>
-              <h3>Offer in context.</h3>
-              <p>Merchants see offers based on their own payment data.</p>
+              <h3 data-i18n="how.step2Title">Offer in context.</h3>
+              <p data-i18n="how.step2Body">Merchants see offers based on their own payment data.</p>
             </article>
 
             <article class="card step-card hover-lift reveal">
               <div class="step-node">3</div>
-              <h3>Earn on every funded loan.</h3>
-              <p>Paid within 15 days after PayLTR receives the funds.</p>
+              <h3 data-i18n="how.step3Title">Earn on every funded loan.</h3>
+              <p data-i18n="how.step3Body">Paid within 15 days after PayLTR receives the funds.</p>
             </article>
           </div>
         </div>
@@ -305,11 +312,11 @@
       <div class="container">
         <div class="value-banner reveal">
           <div class="value-copy">
-            <p class="value-eyebrow">What it could be worth</p>
-            <h2>A platform with 8,000 active SME merchants could earn about EUR 15,700 a year.*</h2>
+            <p class="value-eyebrow" data-i18n="value.eyebrow">What it could be worth</p>
+            <h2 data-i18n="value.heading">A platform with 8,000 active SME merchants could earn about EUR 15,700 a year.*</h2>
           </div>
           <div class="value-action">
-            <a href="#pilot-form" class="btn btn-primary btn-lg">Plan a pilot call</a>
+            <a href="#pilot-form" class="btn btn-primary btn-lg" data-i18n="value.cta">Plan a pilot call</a>
           </div>
         </div>
       </div>
@@ -320,8 +327,8 @@
       <div class="container">
         <div class="form-layout">
           <div class="form-intro reveal">
-            <h2>Start with a pilot.</h2>
-            <p class="form-lead">One merchant segment. Agreed metrics. No exclusivity.</p>
+            <h2 data-i18n="form.heading">Start with a pilot.</h2>
+            <p class="form-lead" data-i18n="form.lead">One merchant segment. Agreed metrics. No exclusivity.</p>
           </div>
 
           <div class="form-card reveal">
@@ -341,13 +348,13 @@
 
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label for="naam">Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="naam"><span data-i18n="form.labelNaam">Name</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <input type="text" id="naam" name="naam" autocomplete="name" required aria-describedby="naam-error">
                   <p class="field-error" id="naam-error" role="alert"></p>
                 </div>
 
                 <div class="field-group">
-                  <label for="email">Work email <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="email"><span data-i18n="form.labelEmail">Work email</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
                   <p class="field-error" id="email-error" role="alert"></p>
                 </div>
@@ -355,13 +362,13 @@
 
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label for="bedrijf">Company <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="bedrijf"><span data-i18n="form.labelBedrijf">Company</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <input type="text" id="bedrijf" name="bedrijf" autocomplete="organization" required aria-describedby="bedrijf-error">
                   <p class="field-error" id="bedrijf-error" role="alert"></p>
                 </div>
 
                 <div class="field-group">
-                  <label for="website">Website <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="website"><span data-i18n="form.labelWebsite">Website</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <input type="text" id="website" name="website" autocomplete="url" inputmode="url" placeholder="https://" required aria-describedby="website-error">
                   <p class="field-error" id="website-error" role="alert"></p>
                 </div>
@@ -369,26 +376,26 @@
 
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label for="type_platform">Platform type <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="type_platform"><span data-i18n="form.labelPlatformType">Platform type</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <select id="type_platform" name="type_platform" required aria-describedby="type_platform-error">
-                    <option value="">Select an option</option>
-                    <option value="Payment provider (PSP)">Payment provider (PSP)</option>
-                    <option value="E-commerce platform">E-commerce platform</option>
-                    <option value="Accounting, ERP or WMS">Accounting, ERP or WMS</option>
-                    <option value="Fintech or bank">Fintech or bank</option>
-                    <option value="Other">Other</option>
+                    <option value="" data-i18n="form.selectPlaceholder">Select an option</option>
+                    <option value="Payment provider (PSP)" data-i18n="form.platformPsp">Payment provider (PSP)</option>
+                    <option value="E-commerce platform" data-i18n="form.platformEcom">E-commerce platform</option>
+                    <option value="Accounting, ERP or WMS" data-i18n="form.platformErp">Accounting, ERP or WMS</option>
+                    <option value="Fintech or bank" data-i18n="form.platformFintech">Fintech or bank</option>
+                    <option value="Other" data-i18n="form.platformOther">Other</option>
                   </select>
                   <p class="field-error" id="type_platform-error" role="alert"></p>
                 </div>
 
                 <div class="field-group">
-                  <label for="aantal_klanten">Estimated merchants on your platform <span class="required-mark" aria-hidden="true">*</span></label>
+                  <label for="aantal_klanten"><span data-i18n="form.labelMerchants">Estimated merchants on your platform</span> <span class="required-mark" aria-hidden="true">*</span></label>
                   <select id="aantal_klanten" name="aantal_klanten" required aria-describedby="aantal_klanten-error">
-                    <option value="">Select an option</option>
-                    <option value="Under 100">Under 100</option>
-                    <option value="100 to 1,000">100 to 1,000</option>
-                    <option value="1,000 to 10,000">1,000 to 10,000</option>
-                    <option value="More than 10,000">More than 10,000</option>
+                    <option value="" data-i18n="form.selectPlaceholder">Select an option</option>
+                    <option value="Under 100" data-i18n="form.merchantsUnder100">Under 100</option>
+                    <option value="100 to 1,000" data-i18n="form.merchants100to1k">100 to 1,000</option>
+                    <option value="1,000 to 10,000" data-i18n="form.merchants1kto10k">1,000 to 10,000</option>
+                    <option value="More than 10,000" data-i18n="form.merchantsOver10k">More than 10,000</option>
                   </select>
                   <p class="field-error" id="aantal_klanten-error" role="alert"></p>
                 </div>
@@ -397,14 +404,15 @@
               <div class="field-group checkbox-group">
                 <label class="checkbox-label" for="akkoord">
                   <input type="checkbox" id="akkoord" name="akkoord" required aria-describedby="akkoord-error">
-                  <span>I agree that PayLTR may contact me and process my details in accordance with the <a href="#pilot-form" id="privacy-link" target="_blank" rel="noopener noreferrer">privacy policy</a>. <span class="required-mark" aria-hidden="true">*</span></span>
+                  <span><span data-i18n="form.consentPrefix">I agree that PayLTR may contact me and process my details in accordance with the </span><a href="#pilot-form" id="privacy-link" target="_blank" rel="noopener noreferrer" data-i18n="form.consentLink">privacy policy</a><span data-i18n="form.consentSuffix">.</span> <span class="required-mark" aria-hidden="true">*</span></span>
                 </label>
                 <p class="field-error" id="akkoord-error" role="alert"></p>
               </div>
 
               <div class="form-alert form-alert-error" id="form-error-banner" role="alert" hidden></div>
 
-              <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submit-btn">Plan a pilot call</button>
+              <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submit-btn" data-i18n="form.submit">Plan a pilot call</button>
+              <p class="form-footnote" id="form-footnote" data-i18n="form.footnote" hidden></p>
             </form>
 
             <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
@@ -414,11 +422,11 @@
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
               </div>
-              <h3>Thank you!</h3>
-              <p>We have received your details. We will contact you within one business day to plan your pilot call.</p>
+              <h3 data-i18n="success.heading">Thank you!</h3>
+              <p data-i18n="success.body">We have received your details. We will contact you within one business day to plan your pilot call.</p>
               <div class="success-links" id="success-links" hidden>
-                <a href="#pilot-form" id="booking-link" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer" hidden>Choose a time in the calendar</a>
-                <a href="#pilot-form" id="success-guide-link" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" hidden>Get the partner guide</a>
+                <a href="#pilot-form" id="booking-link" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer" hidden data-i18n="success.bookingCta">Choose a time in the calendar</a>
+                <a href="#pilot-form" id="success-guide-link" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer" hidden data-i18n="success.guideCta">Get the partner guide</a>
               </div>
             </div>
           </div>
@@ -430,8 +438,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-brand">PayLTR · Pleinweg 109, 3081 JH Rotterdam · <a href="mailto:info@payltr.eu">info@payltr.eu</a> · <a href="https://payltr.eu" target="_blank" rel="noopener noreferrer">payltr.eu</a></p>
-      <p class="footer-footnote">*Illustrative, not a forecast or guarantee. Assumes an average loan of EUR 7,000, EUR 874 net revenue per funded deal as an example, and 1.5% of merchants funding a loan a year. Sources: McKinsey 2026, BCG 2026, Altares 2026.</p>
-      <p class="footer-disclaimer">PayLTR is not a lender. Financing is subject to eligibility and approval.</p>
+      <p class="footer-footnote" data-i18n="footer.footnote">*Illustrative, not a forecast or guarantee. Assumes an average loan of EUR 7,000, EUR 874 net revenue per funded deal as an example, and 1.5% of merchants funding a loan a year. Sources: McKinsey 2026, BCG 2026, Altares 2026.</p>
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer">PayLTR is not a lender. Financing is subject to eligibility and approval.</p>
     </div>
   </footer>
 

@@ -136,7 +136,7 @@ section[id] {
 
 .brand-logo {
   display: block;
-  height: 32px;
+  height: 29px;
   width: auto;
 }
 
@@ -167,11 +167,74 @@ section[id] {
   outline-color: var(--color-white);
 }
 
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 6px 4px;
+  min-height: 36px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color var(--transition-fast);
+}
+
+.lang-btn:hover {
+  color: var(--color-white);
+}
+
+.lang-btn.is-active {
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.lang-sep {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
 .header-cta {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px);
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), background-color var(--transition-fast);
+}
+
+@media (max-width: 959px) {
+  .site-header:not(.is-scrolled) .header-cta {
+    max-width: 0;
+    padding-inline: 0;
+    border-width: 0;
+    margin-left: -8px;
+    overflow: hidden;
+  }
 }
 
 .site-header.is-scrolled .header-cta {
@@ -204,9 +267,9 @@ section[id] {
 }
 
 .btn-header {
-  padding: 8px 13px;
-  min-height: 40px;
-  font-size: 0.8125rem;
+  padding: 7px 10px;
+  min-height: 36px;
+  font-size: 0.75rem;
   background-color: var(--color-white);
   color: var(--color-navy);
 }
@@ -944,6 +1007,13 @@ section[id] {
   color: var(--color-error);
 }
 
+.form-footnote {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
 .form-success {
   text-align: center;
   padding-block: 20px;
@@ -1080,11 +1150,20 @@ section[id] {
   }
 
   .brand-logo {
-    height: 35px;
+    height: 34px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .lang-btn {
+    font-size: 0.875rem;
   }
 
   .btn-header {
-    padding: 9px 16px;
+    padding: 9px 15px;
+    min-height: 40px;
     font-size: 0.875rem;
   }
 
@@ -1154,6 +1233,10 @@ section[id] {
 }
 
 @media (min-width: 960px) {
+  .header-actions {
+    gap: 16px;
+  }
+
   .site-nav {
     display: flex;
   }
