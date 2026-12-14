@@ -1,23 +1,28 @@
 /* ==========================================================================
-   PayLTR Partneraanbod — Configuratie & formulierafhandeling (vanilla JS)
+   PayLTR Partner Offer — Configuration, form handling & UI animations
    ========================================================================== */
 
 /*
- * Vul onderstaande tijdelijke waarden in vóór livegang:
- * - N8N_WEBHOOK_URL: De volledige URL van je n8n-webhook (bijv. https://n8n.jouwdomein.nl/webhook/...)
- * - BOOKING_URL: De Google Meet boekingslink waar partners direct een moment kiezen
- * - PRIVACY_URL: De URL van het PayLTR-privacybeleid
- * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (laat leeg tot live)
- * - GA4_ID: Google Analytics 4 Measurement ID (bijv. G-XXXXXXXXXX, laat leeg tot live)
+ * Fill in these values before going live:
+ * - N8N_WEBHOOK_URL: Full n8n webhook URL
+ * - BOOKING_URL: Google Meet / calendar booking link
+ * - GUIDE_URL: Partner guide URL
+ * - PRIVACY_URL: PayLTR privacy policy URL
+ * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (leave empty until live)
+ * - GA4_ID: Google Analytics 4 Measurement ID (leave empty until live)
  */
-const N8N_WEBHOOK_URL = 'https://N8N_WEBHOOK_URL';
+const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://BOOKING_URL';
+const GUIDE_URL = 'https://GUIDE_URL';
 const PRIVACY_URL = 'https://PRIVACY_URL';
 const LINKEDIN_PARTNER_ID = '';
 const GA4_ID = '';
 
 (function () {
   'use strict';
+
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function isConfiguredValue(value, placeholderToken) {
     if (!value || typeof value !== 'string') return false;
@@ -32,7 +37,7 @@ const GA4_ID = '';
     return /^https?:\/\/.+/i.test(value.trim());
   }
 
-  // Tracking-snippets activeren zodra de ID's zijn ingevuld
+  // Tracking snippets (remain inactive until IDs are filled in)
   function initAnalytics() {
     if (isConfiguredValue(GA4_ID, 'GA4_ID')) {
       var gaScript = document.createElement('script');
@@ -62,7 +67,7 @@ const GA4_ID = '';
   function trackConversion() {
     if (typeof window.gtag === 'function' && isConfiguredValue(GA4_ID, 'GA4_ID')) {
       window.gtag('event', 'generate_lead', {
-        event_category: 'partnergesprek',
+        event_category: 'pilot_call',
         event_label: 'payltr_offer'
       });
     }
@@ -88,26 +93,167 @@ const GA4_ID = '';
     }
   }
 
-  function updateBookingSection() {
-    var bookingContainer = document.getElementById('booking-container');
-    var bookingLink = document.getElementById('booking-link');
-    var hasBookingUrl = isRealWebUrl(BOOKING_URL, 'BOOKING_URL');
-
-    if (bookingContainer) {
-      bookingContainer.hidden = !hasBookingUrl;
-    }
-    if (bookingLink && hasBookingUrl) {
-      bookingLink.href = BOOKING_URL.trim();
-    }
-  }
-
-  function bindPlaceholderLinks() {
+  function updateConditionalLinks() {
     var privacyLink = document.getElementById('privacy-link');
     if (privacyLink && isRealWebUrl(PRIVACY_URL, 'PRIVACY_URL')) {
       privacyLink.href = PRIVACY_URL.trim();
     }
 
-    updateBookingSection();
+    var hasGuideUrl = isRealWebUrl(GUIDE_URL, 'GUIDE_URL');
+    var heroGuideLink = document.getElementById('hero-guide-link');
+    if (heroGuideLink) {
+      heroGuideLink.hidden = !hasGuideUrl;
+      if (hasGuideUrl) {
+        heroGuideLink.href = GUIDE_URL.trim();
+      }
+    }
+
+    var hasBookingUrl = isRealWebUrl(BOOKING_URL, 'BOOKING_URL');
+    var bookingLink = document.getElementById('booking-link');
+    var successGuideLink = document.getElementById('success-guide-link');
+    var successLinks = document.getElementById('success-links');
+
+    if (bookingLink) {
+      bookingLink.hidden = !hasBookingUrl;
+      if (hasBookingUrl) {
+        bookingLink.href = BOOKING_URL.trim();
+      }
+    }
+
+    if (successGuideLink) {
+      successGuideLink.hidden = !hasGuideUrl;
+      if (hasGuideUrl) {
+        successGuideLink.href = GUIDE_URL.trim();
+      }
+    }
+
+    if (successLinks) {
+      successLinks.hidden = !(hasBookingUrl || hasGuideUrl);
+    }
+  }
+
+  // Sticky header CTA visibility after scrolling past hero CTA
+  function initStickyHeaderCta() {
+    var header = document.getElementById('site-header');
+    if (!header) return;
+
+    function onScroll() {
+      var scrolled = window.scrollY > 180;
+      header.classList.toggle('is-scrolled', scrolled);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Fade-up reveals & 3-step progress bar animation
+  function initScrollAnimations() {
+    var reveals = document.querySelectorAll('.reveal');
+    var stepsWrapper = document.getElementById('steps-progress');
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      if (stepsWrapper) {
+        stepsWrapper.classList.add('is-active');
+      }
+      return;
+    }
+
+    document.documentElement.classList.add('js-reveal');
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    reveals.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    if (stepsWrapper) {
+      var stepsObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              stepsWrapper.classList.add('is-active');
+              stepsObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      stepsObserver.observe(stepsWrapper);
+    }
+  }
+
+  // Count-up proof bar numbers when visible
+  function initCountUp() {
+    var stats = document.querySelectorAll('.proof-stat[data-count-to]');
+    if (!stats.length) return;
+
+    function formatValue(el, val) {
+      var prefix = el.getAttribute('data-count-prefix') || '';
+      var suffix = el.getAttribute('data-count-suffix') || '';
+      var decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+      return prefix + val.toFixed(decimals) + suffix;
+    }
+
+    function animateStat(el) {
+      var target = parseFloat(el.getAttribute('data-count-to') || '0');
+      if (prefersReducedMotion) {
+        el.textContent = formatValue(el, target);
+        return;
+      }
+
+      var duration = 900;
+      var start = null;
+
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        var progress = Math.min((timestamp - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatValue(el, target * eased);
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = formatValue(el, target);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      stats.forEach(function (el) {
+        animateStat(el);
+      });
+      return;
+    }
+
+    var countObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateStat(entry.target);
+            countObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    stats.forEach(function (el) {
+      countObserver.observe(el);
+    });
   }
 
   function setFieldError(fieldId, message) {
@@ -131,6 +277,10 @@ const GA4_ID = '';
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   }
 
+  function isValidWebsite(site) {
+    return /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(site);
+  }
+
   function validateForm() {
     var valid = true;
     var firstInvalidField = null;
@@ -143,49 +293,57 @@ const GA4_ID = '';
       valid = false;
     }
 
-    var requiredTextFields = [
-      { id: 'voornaam', message: 'Vul je voornaam in.' },
-      { id: 'achternaam', message: 'Vul je achternaam in.' },
-      { id: 'bedrijf', message: 'Vul de naam van je bedrijf in.' },
-      { id: 'functie', message: 'Vul je functie in.' }
-    ];
-
-    requiredTextFields.forEach(function (field) {
-      var el = document.getElementById(field.id);
-      if (!el || !el.value.trim()) {
-        fail(field.id, field.message);
-      } else {
-        setFieldError(field.id, '');
-      }
-    });
+    var naamEl = document.getElementById('naam');
+    if (!naamEl || !naamEl.value.trim()) {
+      fail('naam', 'Please enter your name.');
+    } else {
+      setFieldError('naam', '');
+    }
 
     var emailEl = document.getElementById('email');
     var emailVal = emailEl ? emailEl.value.trim() : '';
     if (!emailVal) {
-      fail('email', 'Vul je zakelijke e-mailadres in.');
+      fail('email', 'Please enter your work email.');
     } else if (!isValidEmail(emailVal)) {
-      fail('email', 'Vul een geldig zakelijk e-mailadres in.');
+      fail('email', 'Please enter a valid work email.');
     } else {
       setFieldError('email', '');
     }
 
+    var bedrijfEl = document.getElementById('bedrijf');
+    if (!bedrijfEl || !bedrijfEl.value.trim()) {
+      fail('bedrijf', 'Please enter your company name.');
+    } else {
+      setFieldError('bedrijf', '');
+    }
+
+    var websiteEl = document.getElementById('website');
+    var websiteVal = websiteEl ? websiteEl.value.trim() : '';
+    if (!websiteVal) {
+      fail('website', 'Please enter your website.');
+    } else if (!isValidWebsite(websiteVal)) {
+      fail('website', 'Please enter a valid website.');
+    } else {
+      setFieldError('website', '');
+    }
+
     var typePlatformEl = document.getElementById('type_platform');
     if (!typePlatformEl || !typePlatformEl.value) {
-      fail('type_platform', 'Kies welk type platform bij jullie past.');
+      fail('type_platform', 'Please select your platform type.');
     } else {
       setFieldError('type_platform', '');
     }
 
     var aantalKlantenEl = document.getElementById('aantal_klanten');
     if (!aantalKlantenEl || !aantalKlantenEl.value) {
-      fail('aantal_klanten', 'Kies het aantal zakelijke klanten.');
+      fail('aantal_klanten', 'Please select an estimate.');
     } else {
       setFieldError('aantal_klanten', '');
     }
 
     var akkoordEl = document.getElementById('akkoord');
     if (!akkoordEl || !akkoordEl.checked) {
-      fail('akkoord', 'Geef aan dat je akkoord gaat met het contact en de verwerking.');
+      fail('akkoord', 'Please accept the privacy policy.');
     } else {
       setFieldError('akkoord', '');
     }
@@ -200,14 +358,12 @@ const GA4_ID = '';
   function buildPayload(form) {
     var formData = new FormData(form);
     return {
-      voornaam: (formData.get('voornaam') || '').toString().trim(),
-      achternaam: (formData.get('achternaam') || '').toString().trim(),
+      naam: (formData.get('naam') || '').toString().trim(),
       email: (formData.get('email') || '').toString().trim(),
       bedrijf: (formData.get('bedrijf') || '').toString().trim(),
-      functie: (formData.get('functie') || '').toString().trim(),
+      website: (formData.get('website') || '').toString().trim(),
       type_platform: (formData.get('type_platform') || '').toString(),
       aantal_klanten: (formData.get('aantal_klanten') || '').toString(),
-      interesse_in: (formData.get('interesse_in') || '').toString(),
       akkoord: Boolean(formData.get('akkoord')),
       utm_source: (formData.get('utm_source') || '').toString(),
       utm_medium: (formData.get('utm_medium') || '').toString(),
@@ -223,7 +379,7 @@ const GA4_ID = '';
     form.hidden = true;
     successPanel.hidden = false;
     trackConversion();
-    updateBookingSection();
+    updateConditionalLinks();
   }
 
   function initForm() {
@@ -237,11 +393,10 @@ const GA4_ID = '';
     var isSubmitting = false;
 
     var liveFieldIds = [
-      'voornaam',
-      'achternaam',
+      'naam',
       'email',
       'bedrijf',
-      'functie',
+      'website',
       'type_platform',
       'aantal_klanten',
       'akkoord'
@@ -267,8 +422,8 @@ const GA4_ID = '';
       errorBanner.hidden = true;
       errorBanner.textContent = '';
 
-      // Honeypot-controle: als een bot het verborgen veld invult, negeren zonder melding
-      var honeypot = document.getElementById('website');
+      // Separate honeypot spam check
+      var honeypot = document.getElementById('hp_company_url');
       if (honeypot && honeypot.value.trim() !== '') {
         showSuccessState(form, successPanel);
         return;
@@ -280,16 +435,15 @@ const GA4_ID = '';
 
       isSubmitting = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Bezig met versturen...';
+      submitBtn.textContent = 'Submitting...';
 
       var payload = buildPayload(form);
 
-      // Als de webhook-URL nog op de tijdelijke placeholder staat, testen we zonder console-netwerkfout
       if (!isConfiguredValue(N8N_WEBHOOK_URL, 'N8N_WEBHOOK_URL')) {
         window.setTimeout(function () {
           isSubmitting = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Plan een partnergesprek';
+          submitBtn.textContent = 'Plan a pilot call';
           showSuccessState(form, successPanel);
         }, 250);
         return;
@@ -310,13 +464,13 @@ const GA4_ID = '';
         })
         .catch(function () {
           errorBanner.textContent =
-            'Het versturen is helaas niet gelukt. Controleer je internetverbinding en probeer het nog eens.';
+            'Something went wrong while sending your details. Please check your connection and try again.';
           errorBanner.hidden = false;
         })
         .finally(function () {
           isSubmitting = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Plan een partnergesprek';
+          submitBtn.textContent = 'Plan a pilot call';
         });
     });
   }
@@ -324,7 +478,10 @@ const GA4_ID = '';
   document.addEventListener('DOMContentLoaded', function () {
     initAnalytics();
     populateHiddenTrackingFields();
-    bindPlaceholderLinks();
+    updateConditionalLinks();
+    initStickyHeaderCta();
+    initScrollAnimations();
+    initCountUp();
     initForm();
   });
 })();
