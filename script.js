@@ -12,7 +12,7 @@
  * - GA4_ID: Google Analytics 4 Measurement ID (leave empty until live)
  */
 const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
-const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi;
+const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi';
 const GUIDE_URL = 'https://GUIDE_URL';
 const PRIVACY_URL = 'https://PRIVACY_URL';
 const LINKEDIN_PARTNER_ID = '';
@@ -246,7 +246,7 @@ const GA4_ID = '';
         'success.heading': 'Bedankt!',
         'success.body':
           'We hebben je gegevens ontvangen. We nemen binnen één werkdag contact met je op om het pilotgesprek in te plannen.',
-        'success.bookingCta': 'Kies direct een moment in de agenda',
+        'success.bookingCta': 'Kies een moment in de agenda',
         'success.guideCta': 'Download de partnergids',
         'footer.footnote':
           '*Ter illustratie, geen prognose of garantie. Gaat uit van een gemiddelde lening van EUR 7.000, EUR 874 netto-omzet per gefinancierde deal als voorbeeld en 1,5% van de merchants die per jaar een lening afsluit. Bronnen: McKinsey 2026, BCG 2026, Altares 2026.',
@@ -284,12 +284,23 @@ const GA4_ID = '';
     var trimmed = value.trim();
     if (!trimmed) return false;
     if (placeholderToken && trimmed.indexOf(placeholderToken) !== -1) return false;
+    if (trimmed.indexOf('PASTE_') !== -1) return false;
     return true;
   }
 
   function isRealWebUrl(value, placeholderToken) {
     if (!isConfiguredValue(value, placeholderToken)) return false;
     return /^https?:\/\/.+/i.test(value.trim());
+  }
+
+  function runSafe(fn) {
+    try {
+      fn();
+    } catch (err) {
+      if (window.console && typeof window.console.error === 'function') {
+        window.console.error(err);
+      }
+    }
   }
 
   function readStoredLang() {
@@ -789,8 +800,8 @@ const GA4_ID = '';
   function showSuccessState(form, successPanel) {
     form.hidden = true;
     successPanel.hidden = false;
-    trackConversion();
-    updateConditionalLinks();
+    runSafe(updateConditionalLinks);
+    runSafe(trackConversion);
   }
 
   function initForm() {
@@ -886,16 +897,18 @@ const GA4_ID = '';
   }
 
   function bootstrap() {
-    var initialLang = detectInitialLang();
-    applyLanguage(initialLang, false);
-    initLanguageSwitcher();
-    initAnalytics();
-    populateHiddenTrackingFields();
-    updateConditionalLinks();
-    initStickyHeaderCta();
-    initScrollAnimations();
-    initCountUp();
-    initForm();
+    runSafe(initForm);
+    runSafe(initLanguageSwitcher);
+    runSafe(function () {
+      var initialLang = detectInitialLang();
+      applyLanguage(initialLang, false);
+    });
+    runSafe(updateConditionalLinks);
+    runSafe(populateHiddenTrackingFields);
+    runSafe(initAnalytics);
+    runSafe(initStickyHeaderCta);
+    runSafe(initScrollAnimations);
+    runSafe(initCountUp);
   }
 
   if (document.readyState === 'loading') {
