@@ -45,6 +45,7 @@ const GA4_ID = '';
         'nav.howItWorks': 'How it works',
         'nav.value': 'Value',
         'header.cta': 'Plan a pilot call',
+        'hero.pill': 'For payment providers (PSPs)',
         'hero.headlineLead': 'You process the payment.',
         'hero.headlineAccent': 'Now own what follows.',
         'hero.subhead':
@@ -54,6 +55,14 @@ const GA4_ID = '';
         'hero.trust1': 'Built for Dutch SMEs',
         'hero.trust2': 'Up to EUR 500k',
         'hero.trust3': 'Typical decision in 24 hours',
+        'heroBand.problemTitle': 'The problem',
+        'heroBand.problem1': 'Margins on payments are thinning',
+        'heroBand.problem2': 'Merchants can switch provider with little effort',
+        'heroBand.problem3': '25.3% of Dutch invoices were paid late in 2025 (Altares)',
+        'heroBand.offerTitle': 'The offer',
+        'heroBand.offer1': 'Working capital up to EUR 500k',
+        'heroBand.offer2': "Up to 120 days' deferral, no personal guarantee",
+        'heroBand.offer3': 'Earn up to 20% revenue share, without building a lending business',
         'card.dashboard': 'Merchant dashboard',
         'card.context': 'Embedded workflow',
         'card.paymentTitle': 'Payment processed',
@@ -166,6 +175,7 @@ const GA4_ID = '';
         'nav.howItWorks': 'Zo werkt het',
         'nav.value': 'Waarde',
         'header.cta': 'Plan een pilotgesprek',
+        'hero.pill': "Voor betaalproviders (PSP's)",
         'hero.headlineLead': 'Jij verwerkt de betaling.',
         'hero.headlineAccent': 'Nu is wat daarna komt van jou.',
         'hero.subhead':
@@ -175,6 +185,14 @@ const GA4_ID = '';
         'hero.trust1': 'Gebouwd voor het Nederlandse mkb',
         'hero.trust2': 'Tot EUR 500k',
         'hero.trust3': 'Meestal binnen 24 uur een besluit',
+        'heroBand.problemTitle': 'Het probleem',
+        'heroBand.problem1': 'De marges op betalingen worden dunner',
+        'heroBand.problem2': 'Merchants stappen met weinig moeite over naar een andere aanbieder',
+        'heroBand.problem3': '25,3% van de Nederlandse facturen werd in 2025 te laat betaald (Altares)',
+        'heroBand.offerTitle': 'Het aanbod',
+        'heroBand.offer1': 'Werkkapitaal tot EUR 500k',
+        'heroBand.offer2': 'Tot 120 dagen uitstel, geen persoonlijke garantie',
+        'heroBand.offer3': 'Verdien tot 20% revenue share, zonder zelf een kredietbedrijf op te bouwen',
         'card.dashboard': 'Merchant dashboard',
         'card.context': 'Ingebouwde workflow',
         'card.paymentTitle': 'Betaling verwerkt',
@@ -555,13 +573,13 @@ const GA4_ID = '';
     }
   }
 
-  // Sticky header CTA visibility after scrolling past hero CTA
+  // Sticky header backdrop on scroll
   function initStickyHeaderCta() {
     var header = document.getElementById('site-header');
     if (!header) return;
 
     function onScroll() {
-      var scrolled = window.scrollY > 180;
+      var scrolled = window.scrollY > 24;
       header.classList.toggle('is-scrolled', scrolled);
     }
 
