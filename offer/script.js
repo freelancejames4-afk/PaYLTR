@@ -870,17 +870,47 @@ const GA4_ID = '';
         return;
       }
 
-      fetch(N8N_WEBHOOK_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      })
-        .then(function (response) {
+      function postJsonWebhook(url, bodyPayload) {
+        return fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        }).then(function (response) {
           if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
+            var httpErr = new Error('HTTP ' + response.status);
+            httpErr.isHttpError = true;
+            throw httpErr;
           }
+          return response;
+        });
+      }
+
+      function postFormFallbackWebhook(url, bodyPayload) {
+        var params = new URLSearchParams();
+        Object.keys(bodyPayload).forEach(function (key) {
+          var val = bodyPayload[key];
+          params.append(key, val === undefined || val === null ? '' : String(val));
+        });
+        return fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body: params.toString()
+        });
+      }
+
+      postJsonWebhook(N8N_WEBHOOK_URL, payload)
+        .catch(function (err) {
+          if (err && err.isHttpError) {
+            throw err;
+          }
+          return postFormFallbackWebhook(N8N_WEBHOOK_URL, payload);
+        })
+        .then(function () {
           showSuccessState(form, successPanel);
         })
         .catch(function () {
