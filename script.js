@@ -12,7 +12,7 @@
  * - GA4_ID: Google Analytics 4 Measurement ID (leave empty until live)
  */
 const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
-const BOOKING_URL = 'https://BOOKING_URL';
+const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi;
 const GUIDE_URL = 'https://GUIDE_URL';
 const PRIVACY_URL = 'https://PRIVACY_URL';
 const LINKEDIN_PARTNER_ID = '';
