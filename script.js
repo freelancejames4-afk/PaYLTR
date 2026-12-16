@@ -26,88 +26,118 @@ const GA4_ID = '';
 
   var TRANSLATIONS = {
     en: {
-      metaTitle: 'PayLTR — Embedded B2B Working Capital for Payment Providers & Platforms',
+      metaTitle: 'PayLTR — Embedded Working Capital & Financial Intelligence for PSPs',
       metaDescription:
-        'You process the payment. Now own what follows. Offer your B2B merchants working capital inside your product without building a lending business.',
-      ogTitle: 'PayLTR — Embedded B2B Working Capital for Payment Providers & Platforms',
+        'You own the payment. Don’t let others monetise your merchants’ next financial need. Offer embedded working capital and financial intelligence inside your platform.',
+      ogTitle: 'PayLTR — Embedded Working Capital & Financial Intelligence for PSPs',
       ogDescription:
-        'Offer your B2B merchants working capital inside your product. A new revenue line, without building a lending business.',
+        'Extend your merchant relationships with embedded working capital and financial intelligence — without building your own lending infrastructure.',
       brandAriaLabel: 'PayLTR home',
       navAriaLabel: 'Page navigation',
       langSwitchAriaLabel: 'Language switch',
       heroVisualAriaLabel:
-        'Animated preview showing a payment arriving, a working capital offer appearing, and partner revenue share',
-      proofAriaLabel: 'Market evidence',
+        'Embedded financing, credit assessment, and financial intelligence overview inside a partner platform',
       decimalSeparator: '.',
       strings: {
-        'nav.problem': 'Problem',
+        'nav.opportunity': 'Opportunity',
         'nav.solution': 'Solution',
-        'nav.howItWorks': 'How it works',
         'nav.value': 'Value',
-        'header.cta': 'Plan a pilot call',
-        'hero.pill': 'For payment providers (PSPs)',
-        'hero.headlineLead': 'You process the payment.',
-        'hero.headlineAccent': 'Now own what follows.',
-        'hero.subhead':
-          'Offer your B2B merchants working capital inside your product. A new revenue line, without building a lending business.',
-        'hero.ctaPrimary': 'Plan a pilot call',
+        'nav.howItWorks': 'How it works',
+        'header.cta': 'Plan a demo',
+        'hero.kicker': 'For payment service providers & payment platforms',
+        'hero.headlineLead': 'You own the payment.',
+        'hero.headlineAccent': 'Don’t let others monetise your merchants’ next financial need.',
+        'hero.subhead1':
+          'Your merchants already trust your platform for payments. PayLTR helps you extend that relationship with embedded working capital and financial intelligence.',
+        'hero.subhead2':
+          'Create additional revenue opportunities, strengthen merchant relationships and offer more value — without building your own lending infrastructure.',
+        'hero.ctaPrimary': 'Plan a demo',
+        'hero.ctaSecondary': 'Explore the partnership',
         'hero.ctaGuide': 'Get the partner guide',
-        'hero.trust1': 'Built for Dutch SMEs',
-        'hero.trust2': 'Up to EUR 500k',
-        'hero.trust3': 'Typical decision in 24 hours',
-        'heroBand.problemTitle': 'The problem',
-        'heroBand.problem1': 'Margins on payments are thinning',
-        'heroBand.problem2': 'Merchants can switch provider with little effort',
-        'heroBand.problem3': '25.3% of Dutch invoices were paid late in 2025 (Altares)',
-        'heroBand.offerTitle': 'The offer',
-        'heroBand.offer1': 'Working capital up to EUR 500k',
-        'heroBand.offer2': "Up to 120 days' deferral, no personal guarantee",
-        'heroBand.offer3': 'Earn up to 20% revenue share, without building a lending business',
-        'card.dashboard': 'Merchant dashboard',
-        'card.context': 'Embedded workflow',
-        'card.paymentTitle': 'Payment processed',
-        'card.paymentMeta': 'B2B merchant settlement',
-        'card.paymentBadge': 'Settled',
-        'card.offerEyebrow': 'Contextual offer',
-        'card.offerDecision': 'Typical decision in 24 hours',
-        'card.offerTitle': 'Working capital up to EUR 500k',
-        'card.offerSpec1': "Up to 120 days' deferral",
-        'card.offerSpec2': 'No personal guarantee',
-        'card.revenueTitle': '+ revenue share',
-        'card.revenueMeta': "10% to 20% of PayLTR's net revenue",
-        'card.revenueBadge': 'Funded',
-        'proof.stat1Text':
-          '~4% payments revenue growth a year to 2030, against 7% over the past ten years (McKinsey, 2026)',
-        'proof.stat2Text': '44% of merchants switched or added a PSP in five years (BCG, 2026)',
-        'proof.stat3Text': '25.3% of Dutch invoices paid late in 2025 (Altares)',
-        'problem.heading': "Your merchants' problems start after the payment.",
-        'problem.card1': 'Margins on payments are thinning',
-        'problem.card2': 'Merchants can switch provider with little effort',
-        'problem.card3': 'Little help for what follows the payment',
-        'problem.card4': 'Payment data sits unused',
-        'problem.card5': 'One cash advance does not fit every merchant',
-        'solution.heading': 'Turn payment data into financing.',
-        'solution.card1Title': 'A new revenue line.',
-        'solution.card1Body': "Earn 10% to 20% of PayLTR's net revenue on the loans you source.",
-        'solution.card2Title': 'Merchants who stay.',
-        'solution.card2Body': 'Help at the moment cash gets tight, inside your product.',
-        'solution.card3Title': 'No lending operation.',
-        'solution.card3Body': 'PayLTR runs the workflow. A licensed capital partner funds and decides.',
-        'solution.product1': "Up to 120 days' deferral",
-        'solution.product2': 'Up to EUR 500k',
-        'solution.product3': 'No personal guarantee',
-        'how.heading': 'Live in three steps.',
-        'how.step1Title': 'Integrate once.',
-        'how.step1Body': 'Embedded widget or API.',
-        'how.step2Title': 'Offer in context.',
-        'how.step2Body': 'Merchants see offers based on their own payment data.',
-        'how.step3Title': 'Earn on every funded loan.',
-        'how.step3Body': 'Paid within 15 days after PayLTR receives the funds.',
-        'value.eyebrow': 'What it could be worth',
-        'value.heading': 'A platform with 8,000 active SME merchants could earn about EUR 15,700 a year.*',
-        'value.cta': 'Plan a pilot call',
-        'form.heading': 'Start with a pilot.',
-        'form.lead': 'One merchant segment. Agreed metrics. No exclusivity.',
+        'card.dashboard': 'Partner platform infrastructure',
+        'card.context': 'API or embedded widget',
+        'card.panel1Title': 'Financial & transaction data',
+        'card.panel1Meta': 'AI-powered credit assessment',
+        'card.panel1Badge': 'Within 24 hours',
+        'card.offerEyebrow': 'Embedded Financing',
+        'card.offerDecision': '12 or 24 months',
+        'card.offerTitle': 'Up to €500,000',
+        'card.offerSpec1': 'Up to 120 days deferral',
+        'card.offerSpec2': 'Financial intelligence',
+        'card.revenueTitle': 'Additional revenue',
+        'card.revenueMeta': '10–20% of PayLTR’s net revenue',
+        'card.revenueBadge': 'Partner share',
+        'opportunity.eyebrow': '02 · The opportunity',
+        'opportunity.heading': 'Payments are just the beginning.',
+        'opportunity.p1':
+          'Your merchants need more than payment processing. They need access to working capital, financial flexibility and better financial insights.',
+        'opportunity.p2':
+          'If your platform doesn’t offer these services, another provider may capture that opportunity.',
+        'opportunity.p3':
+          'PayLTR helps you turn your existing merchant relationships into new financial opportunities.',
+        'solution.eyebrow': '03 · The solution',
+        'solution.heading': 'One infrastructure. More financial opportunities.',
+        'solution.intro': 'PayLTR combines three capabilities within one partner-oriented infrastructure:',
+        'solution.card1Title': 'Embedded Financing',
+        'solution.card1Body':
+          'Offer eligible merchants access to working capital directly within your platform.',
+        'solution.card2Title': 'AI-powered Credit Assessment',
+        'solution.card2Body':
+          'Support data-driven financing assessments using relevant financial and transaction data.',
+        'solution.card3Title': 'Financial Intelligence',
+        'solution.card3Body':
+          'Extend your merchant proposition with financial insights and indicators that support better financial visibility.',
+        'solution.closing':
+          'No separate financing destination. No need to build your own lending operation.',
+        'value.eyebrow': '04 · The commercial value',
+        'value.heading': 'More value from the merchants you already have.',
+        'value.card1Title': 'Additional revenue',
+        'value.card1Body': 'Earn 10–20% of PayLTR’s net revenue on qualifying funded loans.',
+        'value.card2Title': 'Merchant retention',
+        'value.card2Body': 'Give merchants more reasons to stay within your ecosystem.',
+        'value.card3Title': 'Differentiation',
+        'value.card3Body': 'Expand your offering beyond traditional payment processing.',
+        'value.card4Title': 'Lower development burden',
+        'value.card4Body':
+          'Access embedded financing infrastructure without building your own lending operation.',
+        'value.closing': 'Your platform. Your merchant relationships. A new revenue opportunity.',
+        'value.cta': 'Plan a demo',
+        'financing.eyebrow': '05 · Financing at a glance',
+        'financing.heading': 'Working capital beyond traditional cash advances.',
+        'financing.colFeature': 'Feature',
+        'financing.colProposition': 'PayLTR proposition',
+        'financing.row1Label': 'Financing',
+        'financing.row1Value': 'Up to €500,000',
+        'financing.row2Label': 'Payment deferral',
+        'financing.row2Value': 'Up to 120 days for eligible businesses',
+        'financing.row3Label': 'Repayment',
+        'financing.row3Value': '12 or 24 months, depending on product',
+        'financing.row4Label': 'Credit assessment',
+        'financing.row4Value': 'AI-powered',
+        'financing.row5Label': 'Typical decision',
+        'financing.row5Value': 'Within 24 hours',
+        'financing.note':
+          'All financing is subject to eligibility, assessment, approval and applicable product terms.',
+        'how.eyebrow': '06 · How it works',
+        'how.heading': 'Simple integration. New commercial opportunities.',
+        'how.step1Title': '01 — Integrate',
+        'how.step1Body': 'Connect PayLTR through an API or embedded widget.',
+        'how.step2Title': '02 — Offer',
+        'how.step2Body': 'Make financing opportunities available within your existing merchant experience.',
+        'how.step3Title': '03 — Earn',
+        'how.step3Body': 'Receive the agreed revenue share when sourced merchants receive financing.',
+        'how.closing': 'PayLTR coordinates the financing workflow with its financing partners.',
+        'pilot.eyebrow': '07 · Start with a pilot',
+        'pilot.heading': 'Discover what your merchant base could unlock.',
+        'pilot.p1':
+          'Start with a focused pilot. Explore integration, define commercial objectives and test merchant demand before scaling.',
+        'pilot.p2': 'No need to commit to a large-scale rollout from day one.',
+        'pilot.cta': 'Plan a demo',
+        'form.eyebrow': '08 · Get started',
+        'form.heading': 'Don’t stop at processing payments.',
+        'form.lead1':
+          'Your merchants already trust your platform. Give them more reasons to stay — and create new opportunities from relationships you already own.',
+        'form.lead2': 'Plan a demo with PayLTR.',
         'form.labelNaam': 'Name',
         'form.labelEmail': 'Work email',
         'form.labelBedrijf': 'Company',
@@ -127,16 +157,19 @@ const GA4_ID = '';
         'form.consentPrefix': 'I agree that PayLTR may contact me and process my details in accordance with the ',
         'form.consentLink': 'privacy policy',
         'form.consentSuffix': '.',
-        'form.submit': 'Plan a pilot call',
+        'form.submit': 'Plan a demo',
         'form.footnote': '',
         'success.heading': 'Thank you!',
         'success.body':
-          'We have received your details. We will contact you within one business day to plan your pilot call.',
+          'We have received your details. We will contact you within one business day to plan your demo.',
         'success.bookingCta': 'Choose a time in the calendar',
         'success.guideCta': 'Get the partner guide',
-        'footer.footnote':
-          '*Illustrative, not a forecast or guarantee. Assumes an average loan of EUR 7,000, EUR 874 net revenue per funded deal as an example, and 1.5% of merchants funding a loan a year. Sources: McKinsey 2026, BCG 2026, Altares 2026.',
-        'footer.disclaimer': 'PayLTR is not a lender. Financing is subject to eligibility and approval.'
+        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure',
+        'footer.privacy': 'Privacy Policy',
+        'footer.contact': 'Contact',
+        'footer.linkedin': 'LinkedIn',
+        'footer.disclaimer':
+          'PayLTR is not a lender. Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms. Revenue share is subject to a separate partner agreement.'
       },
       formStatus: {
         submitting: 'Submitting...',
@@ -156,90 +189,118 @@ const GA4_ID = '';
       }
     },
     nl: {
-      metaTitle: 'PayLTR — Embedded B2B-werkkapitaal voor betaalproviders & platformen',
+      metaTitle: 'PayLTR — Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
       metaDescription:
-        'Jij verwerkt de betaling. Nu is wat daarna komt van jou. Bied je zakelijke merchants werkkapitaal aan binnen je eigen product, zonder zelf een kredietbedrijf op te bouwen.',
-      ogTitle: 'PayLTR — Embedded B2B-werkkapitaal voor betaalproviders & platformen',
+        'Jij beheert de betaling. Laat anderen niet profiteren van de volgende financiële behoefte van je merchants. Bied geïntegreerd werkkapitaal en financiële intelligentie binnen je eigen platform.',
+      ogTitle: 'PayLTR — Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
       ogDescription:
-        'Bied je zakelijke merchants werkkapitaal aan binnen je eigen product. Een nieuwe inkomstenstroom, zonder zelf een kredietbedrijf op te bouwen.',
+        'Breid je merchantrelaties uit met geïntegreerd werkkapitaal en financiële intelligentie — zonder zelf een kredietinfrastructuur te bouwen.',
       brandAriaLabel: 'PayLTR startpagina',
       navAriaLabel: 'Paginanavigatie',
       langSwitchAriaLabel: 'Taalkeuze',
       heroVisualAriaLabel:
-        'Geanimeerd voorbeeld van een verwerkte betaling, een werkkapitaalaanbod en partner revenue share',
-      proofAriaLabel: 'Marktcijfers',
+        'Overzicht van geïntegreerde financiering, kredietbeoordeling en financiële intelligentie binnen een partnerplatform',
       decimalSeparator: ',',
       strings: {
-        'nav.problem': 'Probleem',
+        'nav.opportunity': 'De kans',
         'nav.solution': 'Oplossing',
-        'nav.howItWorks': 'Zo werkt het',
         'nav.value': 'Waarde',
-        'header.cta': 'Plan een pilotgesprek',
-        'hero.pill': "Voor betaalproviders (PSP's)",
-        'hero.headlineLead': 'Jij verwerkt de betaling.',
-        'hero.headlineAccent': 'Nu is wat daarna komt van jou.',
-        'hero.subhead':
-          'Bied je zakelijke merchants werkkapitaal aan binnen je eigen product. Een nieuwe inkomstenstroom, zonder zelf een kredietbedrijf op te bouwen.',
-        'hero.ctaPrimary': 'Plan een pilotgesprek',
+        'nav.howItWorks': 'Zo werkt het',
+        'header.cta': 'Plan een demo',
+        'hero.kicker': 'Voor payment service providers & betaalplatformen',
+        'hero.headlineLead': 'Jij beheert de betaling.',
+        'hero.headlineAccent': 'Laat anderen niet profiteren van de volgende financiële behoefte van je merchants.',
+        'hero.subhead1':
+          'Je merchants vertrouwen je platform al voor hun betalingen. PayLTR helpt je die relatie uit te breiden met geïntegreerd werkkapitaal en financiële intelligentie.',
+        'hero.subhead2':
+          'Creëer extra omzetkansen, versterk merchantrelaties en bied meer waarde — zonder zelf een kredietinfrastructuur te bouwen.',
+        'hero.ctaPrimary': 'Plan een demo',
+        'hero.ctaSecondary': 'Ontdek het partnership',
         'hero.ctaGuide': 'Download de partnergids',
-        'hero.trust1': 'Gebouwd voor het Nederlandse mkb',
-        'hero.trust2': 'Tot EUR 500k',
-        'hero.trust3': 'Meestal binnen 24 uur een besluit',
-        'heroBand.problemTitle': 'Het probleem',
-        'heroBand.problem1': 'De marges op betalingen worden dunner',
-        'heroBand.problem2': 'Merchants stappen met weinig moeite over naar een andere aanbieder',
-        'heroBand.problem3': '25,3% van de Nederlandse facturen werd in 2025 te laat betaald (Altares)',
-        'heroBand.offerTitle': 'Het aanbod',
-        'heroBand.offer1': 'Werkkapitaal tot EUR 500k',
-        'heroBand.offer2': 'Tot 120 dagen uitstel, geen persoonlijke garantie',
-        'heroBand.offer3': 'Verdien tot 20% revenue share, zonder zelf een kredietbedrijf op te bouwen',
-        'card.dashboard': 'Merchant dashboard',
-        'card.context': 'Ingebouwde workflow',
-        'card.paymentTitle': 'Betaling verwerkt',
-        'card.paymentMeta': 'Zakelijke merchanttransactie',
-        'card.paymentBadge': 'Verwerkt',
-        'card.offerEyebrow': 'Contextueel aanbod',
-        'card.offerDecision': 'Meestal binnen 24 uur',
-        'card.offerTitle': 'Werkkapitaal tot EUR 500k',
+        'card.dashboard': 'Infrastructuur voor partnerplatformen',
+        'card.context': 'API of embedded widget',
+        'card.panel1Title': 'Financiële & transactiegegevens',
+        'card.panel1Meta': 'AI-gedreven kredietbeoordeling',
+        'card.panel1Badge': 'Binnen 24 uur',
+        'card.offerEyebrow': 'Geïntegreerde financiering',
+        'card.offerDecision': '12 of 24 maanden',
+        'card.offerTitle': 'Tot € 500.000',
         'card.offerSpec1': 'Tot 120 dagen uitstel',
-        'card.offerSpec2': 'Geen persoonlijke garantie',
-        'card.revenueTitle': '+ revenue share',
-        'card.revenueMeta': 'tot 20% revenue share op de leningen die jij aanbrengt',
-        'card.revenueBadge': 'Gefinancierd',
-        'proof.stat1Text':
-          '~4% groei van betaalomzet per jaar tot 2030, tegenover 7% in de afgelopen tien jaar (McKinsey, 2026)',
-        'proof.stat2Text':
-          '44% van de merchants wisselde van PSP of voegde er een toe in vijf jaar tijd (BCG, 2026)',
-        'proof.stat3Text': '25,3% van de Nederlandse facturen werd te laat betaald in 2025 (Altares)',
-        'problem.heading': 'De problemen van je merchants beginnen ná de betaling.',
-        'problem.card1': 'De marges op betalingen worden kleiner',
-        'problem.card2': 'Merchants stappen met weinig moeite over naar een andere aanbieder',
-        'problem.card3': 'Weinig hulp voor wat er ná de betaling komt',
-        'problem.card4': 'Betaaldata blijven onbenut',
-        'problem.card5': 'Eén type voorschot past niet bij elke merchant',
-        'solution.heading': 'Maak van betaaldata financiering.',
-        'solution.card1Title': 'Een nieuwe inkomstenstroom.',
-        'solution.card1Body': "Verdien 10% tot 20% van PayLTR's netto-omzet op de leningen die jij aanbrengt.",
-        'solution.card2Title': 'Merchants die blijven.',
-        'solution.card2Body': 'Help op het moment dat de kas krap wordt, binnen je eigen product.',
-        'solution.card3Title': 'Geen kredietbedrijf nodig.',
+        'card.offerSpec2': 'Financiële intelligentie',
+        'card.revenueTitle': 'Extra omzet',
+        'card.revenueMeta': '10–20% van PayLTR’s netto-omzet',
+        'card.revenueBadge': 'Partnerdeel',
+        'opportunity.eyebrow': '02 · De kans',
+        'opportunity.heading': 'Betalingen zijn nog maar het begin.',
+        'opportunity.p1':
+          'Je merchants hebben meer nodig dan alleen betalingsverwerking. Ze hebben behoefte aan toegang tot werkkapitaal, financiële flexibiliteit en betere financiële inzichten.',
+        'opportunity.p2':
+          'Als jouw platform deze diensten niet aanbiedt, pakt een andere aanbieder die kans mogelijk wel.',
+        'opportunity.p3':
+          'PayLTR helpt je om bestaande merchantrelaties om te zetten in nieuwe financiële kansen.',
+        'solution.eyebrow': '03 · De oplossing',
+        'solution.heading': 'Eén infrastructuur. Meer financiële kansen.',
+        'solution.intro': 'PayLTR combineert drie mogelijkheden binnen één partnergerichte infrastructuur:',
+        'solution.card1Title': 'Geïntegreerde financiering',
+        'solution.card1Body':
+          'Bied in aanmerking komende merchants direct binnen jouw platform toegang tot werkkapitaal.',
+        'solution.card2Title': 'AI-gedreven kredietbeoordeling',
+        'solution.card2Body':
+          'Ondersteun datagedreven financieringsbeoordelingen op basis van relevante financiële en transactiegegevens.',
+        'solution.card3Title': 'Financiële intelligentie',
         'solution.card3Body':
-          'PayLTR regelt het proces. Een gelicentieerde financieringspartner financiert en beslist.',
-        'solution.product1': 'Tot 120 dagen uitstel',
-        'solution.product2': 'Tot EUR 500k',
-        'solution.product3': 'Geen persoonlijke garantie',
-        'how.heading': 'In drie stappen live.',
-        'how.step1Title': 'Eén keer integreren.',
-        'how.step1Body': 'Ingebouwde widget of API.',
-        'how.step2Title': 'Aanbieden in context.',
-        'how.step2Body': 'Merchants zien aanbiedingen op basis van hun eigen betaaldata.',
-        'how.step3Title': 'Verdienen op elke gefinancierde lening.',
-        'how.step3Body': 'Uitbetaald binnen 15 dagen nadat PayLTR de gelden ontvangt.',
-        'value.eyebrow': 'Wat het kan opleveren',
-        'value.heading': 'Een platform met 8.000 actieve mkb-merchants kan ongeveer EUR 15.700 per jaar verdienen.*',
-        'value.cta': 'Plan een pilotgesprek',
-        'form.heading': 'Begin met een pilot.',
-        'form.lead': 'Eén merchantsegment. Afgesproken meetpunten. Geen exclusiviteit.',
+          'Breid je merchantpropositie uit met financiële inzichten en indicatoren die zorgen voor beter financieel overzicht.',
+        'solution.closing':
+          'Geen aparte financieringsomgeving. Geen eigen kredietoperatie nodig.',
+        'value.eyebrow': '04 · De commerciële waarde',
+        'value.heading': 'Meer waarde uit de merchants die je al hebt.',
+        'value.card1Title': 'Extra omzet',
+        'value.card1Body': 'Verdien 10–20% van PayLTR’s netto-omzet op kwalificerende gefinancierde leningen.',
+        'value.card2Title': 'Merchantbehoud',
+        'value.card2Body': 'Geef merchants meer redenen om binnen jouw ecosysteem te blijven.',
+        'value.card3Title': 'Onderscheidend vermogen',
+        'value.card3Body': 'Breid je aanbod uit voorbij traditionele betalingsverwerking.',
+        'value.card4Title': 'Lagere ontwikkelingslast',
+        'value.card4Body':
+          'Krijg toegang tot geïntegreerde financieringsinfrastructuur zonder zelf een kredietoperatie te bouwen.',
+        'value.closing': 'Jouw platform. Jouw merchantrelaties. Een nieuwe omzetkans.',
+        'value.cta': 'Plan een demo',
+        'financing.eyebrow': '05 · Financiering in één oogopslag',
+        'financing.heading': 'Werkkapitaal dat verder gaat dan traditionele cash advances.',
+        'financing.colFeature': 'Kenmerk',
+        'financing.colProposition': 'PayLTR-propositie',
+        'financing.row1Label': 'Financiering',
+        'financing.row1Value': 'Tot € 500.000',
+        'financing.row2Label': 'Uitstel van betaling',
+        'financing.row2Value': 'Tot 120 dagen voor in aanmerking komende bedrijven',
+        'financing.row3Label': 'Terugbetaling',
+        'financing.row3Value': '12 of 24 maanden, afhankelijk van het product',
+        'financing.row4Label': 'Kredietbeoordeling',
+        'financing.row4Value': 'AI-gedreven',
+        'financing.row5Label': 'Gebruikelijk besluit',
+        'financing.row5Value': 'Binnen 24 uur',
+        'financing.note':
+          'Alle financiering is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende productvoorwaarden.',
+        'how.eyebrow': '06 · Zo werkt het',
+        'how.heading': 'Eenvoudige integratie. Nieuwe commerciële kansen.',
+        'how.step1Title': '01 — Integreren',
+        'how.step1Body': 'Koppel PayLTR via een API of embedded widget.',
+        'how.step2Title': '02 — Aanbieden',
+        'how.step2Body': 'Maak financieringsmogelijkheden beschikbaar binnen je bestaande merchantervaring.',
+        'how.step3Title': '03 — Verdienen',
+        'how.step3Body': 'Ontvang de afgesproken revenue share wanneer aangebrachte merchants financiering ontvangen.',
+        'how.closing': 'PayLTR coördineert het financieringsproces met zijn financieringspartners.',
+        'pilot.eyebrow': '07 · Begin met een pilot',
+        'pilot.heading': 'Ontdek wat jouw merchantbestand kan opleveren.',
+        'pilot.p1':
+          'Begin met een gerichte pilot. Verken de integratie, bepaal commerciële doelstellingen en toets de vraag onder merchants voordat je opschaalt.',
+        'pilot.p2': 'Je hoeft je niet vanaf dag één vast te leggen aan een grootschalige uitrol.',
+        'pilot.cta': 'Plan een demo',
+        'form.eyebrow': '08 · Aan de slag',
+        'form.heading': 'Stop niet bij alleen het verwerken van betalingen.',
+        'form.lead1':
+          'Je merchants vertrouwen je platform al. Geef ze meer redenen om te blijven — en creëer nieuwe kansen uit relaties die je al in huis hebt.',
+        'form.lead2': 'Plan een demo met PayLTR.',
         'form.labelNaam': 'Naam',
         'form.labelEmail': 'Zakelijk e-mailadres',
         'form.labelBedrijf': 'Bedrijf',
@@ -259,17 +320,19 @@ const GA4_ID = '';
         'form.consentPrefix': 'Ik ga ermee akkoord dat PayLTR contact met mij opneemt en mijn gegevens verwerkt volgens het ',
         'form.consentLink': 'privacybeleid',
         'form.consentSuffix': '.',
-        'form.submit': 'Plan een pilotgesprek',
+        'form.submit': 'Plan een demo',
         'form.footnote': 'Afmelden kan altijd.',
         'success.heading': 'Bedankt!',
         'success.body':
-          'We hebben je gegevens ontvangen. We nemen binnen één werkdag contact met je op om het pilotgesprek in te plannen.',
+          'We hebben je gegevens ontvangen. We nemen binnen één werkdag contact met je op om de demo in te plannen.',
         'success.bookingCta': 'Kies een moment in de agenda',
         'success.guideCta': 'Download de partnergids',
-        'footer.footnote':
-          '*Ter illustratie, geen prognose of garantie. Gaat uit van een gemiddelde lening van EUR 7.000, EUR 874 netto-omzet per gefinancierde deal als voorbeeld en 1,5% van de merchants die per jaar een lening afsluit. Bronnen: McKinsey 2026, BCG 2026, Altares 2026.',
+        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure',
+        'footer.privacy': 'Privacybeleid',
+        'footer.contact': 'Contact',
+        'footer.linkedin': 'LinkedIn',
         'footer.disclaimer':
-          'PayLTR is geen kredietverstrekker. Financiering is onder voorbehoud van beoordeling en goedkeuring.'
+          'PayLTR is geen kredietverstrekker. Financiering wordt verstrekt door financieringspartners en is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende voorwaarden. Revenue share is onderworpen aan een afzonderlijke partnerovereenkomst.'
       },
       formStatus: {
         submitting: 'Bezig met versturen...',
@@ -371,14 +434,8 @@ const GA4_ID = '';
   function refreshStaticStats() {
     var stats = document.querySelectorAll('.proof-stat[data-count-to]');
     stats.forEach(function (el) {
-      if (el.getAttribute('data-animated') === 'true' || prefersReducedMotion) {
-        var target = parseFloat(el.getAttribute('data-count-to') || '0');
-        el.textContent = formatStatValue(el, target);
-      } else {
-        // Also update pre-animation initial text so locale punctuation matches immediately
-        var initialTarget = parseFloat(el.getAttribute('data-count-to') || '0');
-        el.textContent = formatStatValue(el, initialTarget);
-      }
+      var target = parseFloat(el.getAttribute('data-count-to') || '0');
+      el.textContent = formatStatValue(el, target);
     });
   }
 
@@ -414,9 +471,6 @@ const GA4_ID = '';
 
     var heroVisual = document.getElementById('hero-visual');
     if (heroVisual) heroVisual.setAttribute('aria-label', dict.heroVisualAriaLabel);
-
-    var proofSection = document.getElementById('proof');
-    if (proofSection) proofSection.setAttribute('aria-label', dict.proofAriaLabel);
 
     // Update all data-i18n elements safely via textContent (never innerHTML)
     var i18nElements = document.querySelectorAll('[data-i18n]');
@@ -535,9 +589,14 @@ const GA4_ID = '';
   }
 
   function updateConditionalLinks() {
+    var hasPrivacyUrl = isRealWebUrl(PRIVACY_URL, 'PRIVACY_URL');
     var privacyLink = document.getElementById('privacy-link');
-    if (privacyLink && isRealWebUrl(PRIVACY_URL, 'PRIVACY_URL')) {
+    if (privacyLink && hasPrivacyUrl) {
       privacyLink.href = PRIVACY_URL.trim();
+    }
+    var footerPrivacyLink = document.getElementById('footer-privacy-link');
+    if (footerPrivacyLink && hasPrivacyUrl) {
+      footerPrivacyLink.href = PRIVACY_URL.trim();
     }
 
     var hasGuideUrl = isRealWebUrl(GUIDE_URL, 'GUIDE_URL');
@@ -636,7 +695,7 @@ const GA4_ID = '';
     }
   }
 
-  // Count-up proof bar numbers when visible
+  // Count-up stat numbers when visible (active only if stat elements are present)
   function initCountUp() {
     var stats = document.querySelectorAll('.proof-stat[data-count-to]');
     if (!stats.length) return;
