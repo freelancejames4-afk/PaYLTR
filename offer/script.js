@@ -26,17 +26,17 @@ const GA4_ID = '';
 
   var TRANSLATIONS = {
     en: {
-      metaTitle: 'PayLTR — Embedded Working Capital & Financial Intelligence for PSPs',
+      metaTitle: 'PayLTR | Embedded Working Capital & Financial Intelligence for PSPs',
       metaDescription:
         'You own the payment. Don’t let others monetise your merchants’ next financial need. Offer embedded working capital and financial intelligence inside your platform.',
-      ogTitle: 'PayLTR — Embedded Working Capital & Financial Intelligence for PSPs',
+      ogTitle: 'PayLTR | Embedded Working Capital & Financial Intelligence for PSPs',
       ogDescription:
-        'Extend your merchant relationships with embedded working capital and financial intelligence — without building your own lending infrastructure.',
+        'Extend your merchant relationships with embedded working capital and financial intelligence, without building your own lending infrastructure.',
       brandAriaLabel: 'PayLTR home',
       navAriaLabel: 'Page navigation',
       langSwitchAriaLabel: 'Language switch',
-      heroVisualAriaLabel:
-        'Embedded financing, credit assessment, and financial intelligence overview inside a partner platform',
+      dashboardAlt: 'PayLTR dashboard: a cash-flow signal and a 120-day payment pause',
+      cookieDialogAriaLabel: 'Cookie preferences',
       decimalSeparator: '.',
       strings: {
         'nav.opportunity': 'Opportunity',
@@ -50,23 +50,11 @@ const GA4_ID = '';
         'hero.subhead1':
           'Your merchants already trust your platform for payments. PayLTR helps you extend that relationship with embedded working capital and financial intelligence.',
         'hero.subhead2':
-          'Create additional revenue opportunities, strengthen merchant relationships and offer more value — without building your own lending infrastructure.',
+          'Create additional revenue opportunities, strengthen merchant relationships and offer more value, without building your own lending infrastructure.',
         'hero.ctaPrimary': 'Plan a demo',
         'hero.ctaSecondary': 'Explore the partnership',
         'hero.ctaGuide': 'Get the partner guide',
-        'card.dashboard': 'Partner platform infrastructure',
-        'card.context': 'API or embedded widget',
-        'card.panel1Title': 'Financial & transaction data',
-        'card.panel1Meta': 'AI-powered credit assessment',
-        'card.panel1Badge': 'Within 24 hours',
-        'card.offerEyebrow': 'Embedded Financing',
-        'card.offerDecision': '12 or 24 months',
-        'card.offerTitle': 'Up to €500,000',
-        'card.offerSpec1': 'Up to 120 days deferral',
-        'card.offerSpec2': 'Financial intelligence',
-        'card.revenueTitle': 'Additional revenue',
-        'card.revenueMeta': '10–20% of PayLTR’s net revenue',
-        'card.revenueBadge': 'Partner share',
+        'card.illustrative': 'Illustrative',
         'opportunity.eyebrow': '02 · The opportunity',
         'opportunity.heading': 'Payments are just the beginning.',
         'opportunity.p1':
@@ -120,11 +108,11 @@ const GA4_ID = '';
           'All financing is subject to eligibility, assessment, approval and applicable product terms.',
         'how.eyebrow': '06 · How it works',
         'how.heading': 'Simple integration. New commercial opportunities.',
-        'how.step1Title': '01 — Integrate',
+        'how.step1Title': 'Integrate',
         'how.step1Body': 'Connect PayLTR through an API or embedded widget.',
-        'how.step2Title': '02 — Offer',
+        'how.step2Title': 'Offer',
         'how.step2Body': 'Make financing opportunities available within your existing merchant experience.',
-        'how.step3Title': '03 — Earn',
+        'how.step3Title': 'Earn',
         'how.step3Body': 'Receive the agreed revenue share when sourced merchants receive financing.',
         'how.closing': 'PayLTR coordinates the financing workflow with its financing partners.',
         'pilot.eyebrow': '07 · Start with a pilot',
@@ -136,7 +124,7 @@ const GA4_ID = '';
         'form.eyebrow': '08 · Get started',
         'form.heading': 'Don’t stop at processing payments.',
         'form.lead1':
-          'Your merchants already trust your platform. Give them more reasons to stay — and create new opportunities from relationships you already own.',
+          'Your merchants already trust your platform. Give them more reasons to stay, and create new opportunities from relationships you already own.',
         'form.lead2': 'Plan a demo with PayLTR.',
         'form.labelNaam': 'Name',
         'form.labelEmail': 'Work email',
@@ -168,8 +156,13 @@ const GA4_ID = '';
         'footer.privacy': 'Privacy Policy',
         'footer.contact': 'Contact',
         'footer.linkedin': 'LinkedIn',
+        'footer.cookieSettings': 'Cookie settings',
         'footer.disclaimer':
-          'PayLTR is not a lender. Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms. Revenue share is subject to a separate partner agreement.'
+          'PayLTR is not a lender. Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms. Revenue share is subject to a separate partner agreement.',
+        'cookie.text': 'We use cookies to measure how the page is used and to improve our ads. You choose.',
+        'cookie.accept': 'Accept all',
+        'cookie.decline': 'Decline all',
+        'cookie.privacy': 'Privacy policy'
       },
       formStatus: {
         submitting: 'Submitting...',
@@ -189,17 +182,17 @@ const GA4_ID = '';
       }
     },
     nl: {
-      metaTitle: 'PayLTR — Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
+      metaTitle: 'PayLTR | Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
       metaDescription:
         'Jij beheert de betaling. Laat anderen niet profiteren van de volgende financiële behoefte van je merchants. Bied geïntegreerd werkkapitaal en financiële intelligentie binnen je eigen platform.',
-      ogTitle: 'PayLTR — Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
+      ogTitle: 'PayLTR | Geïntegreerd werkkapitaal & financiële intelligentie voor PSP’s',
       ogDescription:
-        'Breid je merchantrelaties uit met geïntegreerd werkkapitaal en financiële intelligentie — zonder zelf een kredietinfrastructuur te bouwen.',
+        'Breid je merchantrelaties uit met geïntegreerd werkkapitaal en financiële intelligentie, zonder zelf een kredietinfrastructuur te bouwen.',
       brandAriaLabel: 'PayLTR startpagina',
       navAriaLabel: 'Paginanavigatie',
       langSwitchAriaLabel: 'Taalkeuze',
-      heroVisualAriaLabel:
-        'Overzicht van geïntegreerde financiering, kredietbeoordeling en financiële intelligentie binnen een partnerplatform',
+      dashboardAlt: 'PayLTR dashboard: een cashflowsignaal en 120 dagen betaaluitstel',
+      cookieDialogAriaLabel: 'Cookievoorkeuren',
       decimalSeparator: ',',
       strings: {
         'nav.opportunity': 'De kans',
@@ -213,23 +206,11 @@ const GA4_ID = '';
         'hero.subhead1':
           'Je merchants vertrouwen je platform al voor hun betalingen. PayLTR helpt je die relatie uit te breiden met geïntegreerd werkkapitaal en financiële intelligentie.',
         'hero.subhead2':
-          'Creëer extra omzetkansen, versterk merchantrelaties en bied meer waarde — zonder zelf een kredietinfrastructuur te bouwen.',
+          'Creëer extra omzetkansen, versterk merchantrelaties en bied meer waarde, zonder zelf een kredietinfrastructuur te bouwen.',
         'hero.ctaPrimary': 'Plan een demo',
         'hero.ctaSecondary': 'Ontdek het partnership',
         'hero.ctaGuide': 'Download de partnergids',
-        'card.dashboard': 'Infrastructuur voor partnerplatformen',
-        'card.context': 'API of embedded widget',
-        'card.panel1Title': 'Financiële & transactiegegevens',
-        'card.panel1Meta': 'AI-gedreven kredietbeoordeling',
-        'card.panel1Badge': 'Binnen 24 uur',
-        'card.offerEyebrow': 'Geïntegreerde financiering',
-        'card.offerDecision': '12 of 24 maanden',
-        'card.offerTitle': 'Tot € 500.000',
-        'card.offerSpec1': 'Tot 120 dagen uitstel',
-        'card.offerSpec2': 'Financiële intelligentie',
-        'card.revenueTitle': 'Extra omzet',
-        'card.revenueMeta': '10–20% van PayLTR’s netto-omzet',
-        'card.revenueBadge': 'Partnerdeel',
+        'card.illustrative': 'Ter illustratie',
         'opportunity.eyebrow': '02 · De kans',
         'opportunity.heading': 'Betalingen zijn nog maar het begin.',
         'opportunity.p1':
@@ -283,11 +264,11 @@ const GA4_ID = '';
           'Alle financiering is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende productvoorwaarden.',
         'how.eyebrow': '06 · Zo werkt het',
         'how.heading': 'Eenvoudige integratie. Nieuwe commerciële kansen.',
-        'how.step1Title': '01 — Integreren',
+        'how.step1Title': 'Integreren',
         'how.step1Body': 'Koppel PayLTR via een API of embedded widget.',
-        'how.step2Title': '02 — Aanbieden',
+        'how.step2Title': 'Aanbieden',
         'how.step2Body': 'Maak financieringsmogelijkheden beschikbaar binnen je bestaande merchantervaring.',
-        'how.step3Title': '03 — Verdienen',
+        'how.step3Title': 'Verdienen',
         'how.step3Body': 'Ontvang de afgesproken revenue share wanneer aangebrachte merchants financiering ontvangen.',
         'how.closing': 'PayLTR coördineert het financieringsproces met zijn financieringspartners.',
         'pilot.eyebrow': '07 · Begin met een pilot',
@@ -299,7 +280,7 @@ const GA4_ID = '';
         'form.eyebrow': '08 · Aan de slag',
         'form.heading': 'Stop niet bij alleen het verwerken van betalingen.',
         'form.lead1':
-          'Je merchants vertrouwen je platform al. Geef ze meer redenen om te blijven — en creëer nieuwe kansen uit relaties die je al in huis hebt.',
+          'Je merchants vertrouwen je platform al. Geef ze meer redenen om te blijven, en creëer nieuwe kansen uit relaties die je al in huis hebt.',
         'form.lead2': 'Plan een demo met PayLTR.',
         'form.labelNaam': 'Naam',
         'form.labelEmail': 'Zakelijk e-mailadres',
@@ -331,8 +312,14 @@ const GA4_ID = '';
         'footer.privacy': 'Privacybeleid',
         'footer.contact': 'Contact',
         'footer.linkedin': 'LinkedIn',
+        'footer.cookieSettings': 'Cookie-instellingen',
         'footer.disclaimer':
-          'PayLTR is geen kredietverstrekker. Financiering wordt verstrekt door financieringspartners en is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende voorwaarden. Revenue share is onderworpen aan een afzonderlijke partnerovereenkomst.'
+          'PayLTR is geen kredietverstrekker. Financiering wordt verstrekt door financieringspartners en is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende voorwaarden. Revenue share is onderworpen aan een afzonderlijke partnerovereenkomst.',
+        'cookie.text':
+          'We gebruiken cookies om te meten hoe de pagina wordt gebruikt en om onze advertenties te verbeteren. Jij kiest.',
+        'cookie.accept': 'Alles accepteren',
+        'cookie.decline': 'Alles weigeren',
+        'cookie.privacy': 'Privacybeleid'
       },
       formStatus: {
         submitting: 'Bezig met versturen...',
@@ -352,6 +339,11 @@ const GA4_ID = '';
       }
     }
   };
+
+  var CONSENT_STORAGE_KEY = 'payltr_cookie_consent';
+  var consentState = null;
+  var gaScriptLoaded = false;
+  var liScriptLoaded = false;
 
   var activeErrorKeys = {};
   var hasSubmitBannerError = false;
@@ -469,8 +461,11 @@ const GA4_ID = '';
     var langSwitch = document.querySelector('.lang-switch');
     if (langSwitch) langSwitch.setAttribute('aria-label', dict.langSwitchAriaLabel);
 
-    var heroVisual = document.getElementById('hero-visual');
-    if (heroVisual) heroVisual.setAttribute('aria-label', dict.heroVisualAriaLabel);
+    var dashboardScreenshot = document.getElementById('dashboard-screenshot');
+    if (dashboardScreenshot) dashboardScreenshot.alt = dict.dashboardAlt;
+
+    var cookieBanner = document.getElementById('cookie-banner');
+    if (cookieBanner) cookieBanner.setAttribute('aria-label', dict.cookieDialogAriaLabel);
 
     // Update all data-i18n elements safely via textContent (never innerHTML)
     var i18nElements = document.querySelectorAll('[data-i18n]');
@@ -531,23 +526,46 @@ const GA4_ID = '';
     });
   }
 
-  // Tracking snippets (remain inactive until IDs are filled in)
-  function initAnalytics() {
-    if (isConfiguredValue(GA4_ID, 'GA4_ID')) {
+  function ensureConsentModeDefault() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  }
+
+  function loadConsentedAnalytics() {
+    if (consentState !== 'accepted') return;
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+    }
+
+    if (!gaScriptLoaded && isConfiguredValue(GA4_ID, 'GA4_ID')) {
+      gaScriptLoaded = true;
       var gaScript = document.createElement('script');
       gaScript.async = true;
       gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID.trim());
       document.head.appendChild(gaScript);
 
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () {
-        window.dataLayer.push(arguments);
-      };
       window.gtag('js', new Date());
       window.gtag('config', GA4_ID.trim());
     }
 
-    if (isConfiguredValue(LINKEDIN_PARTNER_ID, 'LINKEDIN_PARTNER_ID')) {
+    if (!liScriptLoaded && isConfiguredValue(LINKEDIN_PARTNER_ID, 'LINKEDIN_PARTNER_ID')) {
+      liScriptLoaded = true;
       window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
       window._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID.trim());
 
@@ -558,7 +576,120 @@ const GA4_ID = '';
     }
   }
 
+  function applyDeniedConsent() {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+  }
+
+  function readStoredConsent() {
+    try {
+      var raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || (parsed.status !== 'accepted' && parsed.status !== 'declined')) {
+        return null;
+      }
+      if (typeof parsed.expiresAt !== 'number' || parsed.expiresAt <= Date.now()) {
+        window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+        return null;
+      }
+      return parsed.status;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStoredConsent(status) {
+    try {
+      var expires = new Date();
+      expires.setMonth(expires.getMonth() + 6);
+      window.localStorage.setItem(
+        CONSENT_STORAGE_KEY,
+        JSON.stringify({
+          status: status,
+          expiresAt: expires.getTime()
+        })
+      );
+    } catch (_) {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  function setCookieBannerVisibility(visible, moveFocus) {
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    banner.hidden = !visible;
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle('has-cookie-banner', visible);
+    }
+    if (visible && moveFocus) {
+      var acceptBtn = document.getElementById('cookie-accept-btn');
+      if (acceptBtn) acceptBtn.focus();
+    }
+  }
+
+  function initCookieConsent() {
+    ensureConsentModeDefault();
+    consentState = readStoredConsent();
+
+    if (consentState === 'accepted') {
+      setCookieBannerVisibility(false, false);
+      loadConsentedAnalytics();
+    } else if (consentState === 'declined') {
+      setCookieBannerVisibility(false, false);
+      applyDeniedConsent();
+    } else {
+      setCookieBannerVisibility(true, false);
+    }
+
+    var acceptBtn = document.getElementById('cookie-accept-btn');
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function () {
+        try {
+          consentState = 'accepted';
+          writeStoredConsent('accepted');
+          setCookieBannerVisibility(false, false);
+          loadConsentedAnalytics();
+        } catch (_) {
+          setCookieBannerVisibility(false, false);
+        }
+      });
+    }
+
+    var declineBtn = document.getElementById('cookie-decline-btn');
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function () {
+        try {
+          consentState = 'declined';
+          writeStoredConsent('declined');
+          setCookieBannerVisibility(false, false);
+          applyDeniedConsent();
+        } catch (_) {
+          setCookieBannerVisibility(false, false);
+        }
+      });
+    }
+
+    var settingsBtn = document.getElementById('cookie-settings-btn');
+    if (settingsBtn) {
+      settingsBtn.addEventListener('click', function () {
+        try {
+          setCookieBannerVisibility(true, true);
+        } catch (_) {
+          // Ignore errors when reopening banner
+        }
+      });
+    }
+  }
+
   function trackConversion() {
+    if (consentState !== 'accepted') return;
     if (typeof window.gtag === 'function' && isConfiguredValue(GA4_ID, 'GA4_ID')) {
       window.gtag('event', 'generate_lead', {
         event_category: 'pilot_call',
@@ -597,6 +728,10 @@ const GA4_ID = '';
     var footerPrivacyLink = document.getElementById('footer-privacy-link');
     if (footerPrivacyLink && hasPrivacyUrl) {
       footerPrivacyLink.href = PRIVACY_URL.trim();
+    }
+    var cookiePrivacyLink = document.getElementById('cookie-privacy-link');
+    if (cookiePrivacyLink && hasPrivacyUrl) {
+      cookiePrivacyLink.href = PRIVACY_URL.trim();
     }
 
     var hasGuideUrl = isRealWebUrl(GUIDE_URL, 'GUIDE_URL');
@@ -1012,7 +1147,7 @@ const GA4_ID = '';
     });
     runSafe(updateConditionalLinks);
     runSafe(populateHiddenTrackingFields);
-    runSafe(initAnalytics);
+    runSafe(initCookieConsent);
     runSafe(initStickyHeaderCta);
     runSafe(initScrollAnimations);
     runSafe(initCountUp);
