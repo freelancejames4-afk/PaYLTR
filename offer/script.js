@@ -13,7 +13,7 @@
  */
 const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi';
-const GUIDE_URL = 'https://GUIDE_URL';
+const GUIDE_URL = './guide.pdf';
 const PRIVACY_URL = 'https://PRIVACY_URL';
 const LINKEDIN_PARTNER_ID = '';
 const GA4_ID = '';
@@ -363,7 +363,7 @@ const GA4_ID = '';
 
   function isRealWebUrl(value, placeholderToken) {
     if (!isConfiguredValue(value, placeholderToken)) return false;
-    return /^https?:\/\/.+/i.test(value.trim());
+    return /^(https?:\/\/|\/|\.\/).+/i.test(value.trim());
   }
 
   function runSafe(fn) {

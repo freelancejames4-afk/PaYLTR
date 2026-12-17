@@ -25,7 +25,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          for (const entry of ['style.css', 'script.js', 'assets', 'offer']) {
+          for (const entry of ['style.css', 'script.js', 'guide.pdf', 'assets', 'offer']) {
             const srcPath = path.resolve(__dirname, entry);
             const destPath = path.resolve(distDir, entry);
             if (fs.existsSync(distDir) && fs.existsSync(srcPath)) {
