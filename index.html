@@ -414,7 +414,7 @@
               <div class="field-group checkbox-group">
                 <label class="checkbox-label" for="akkoord">
                   <input type="checkbox" id="akkoord" name="akkoord" required aria-describedby="akkoord-error">
-                  <span><span data-i18n="form.consentPrefix">I agree that PayLTR may contact me and process my details in accordance with the </span><a href="#pilot-form" id="privacy-link" target="_blank" rel="noopener noreferrer" data-i18n="form.consentLink">privacy policy</a><span data-i18n="form.consentSuffix">.</span> <span class="required-mark" aria-hidden="true">*</span></span>
+                  <span><span data-i18n="form.consentPrefix">I agree that PayLTR may contact me and process my details in accordance with the </span><a href="https://payltr.eu/privacybeleid/" id="privacy-link" target="_blank" rel="noopener" data-i18n="form.consentLink">privacy policy</a><span data-i18n="form.consentSuffix">.</span> <span class="required-mark" aria-hidden="true">*</span></span>
                 </label>
                 <p class="field-error" id="akkoord-error" role="alert"></p>
               </div>
@@ -448,15 +448,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-top-row">
-        <p class="footer-brand" data-i18n="footer.brand">PayLTR | Embedded Financing &amp; Financial Intelligence Infrastructure</p>
+        <p class="footer-brand" data-i18n="footer.brand">PayLTR | Embedded Financing &amp; Financial Intelligence Infrastructure · KvK 98830309</p>
         <div class="footer-links">
-          <a href="#pilot-form" id="footer-privacy-link" target="_blank" rel="noopener noreferrer" data-i18n="footer.privacy">Privacy Policy</a>
-          <span aria-hidden="true">·</span>
           <a href="mailto:info@payltr.eu" data-i18n="footer.contact">Contact</a>
           <span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/company/payltr/" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/payltr/" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <button type="button" class="footer-link-btn" id="cookie-settings-btn" data-i18n="footer.cookieSettings">Cookie settings</button>
+          <span aria-hidden="true">·</span>
+          <a href="https://payltr.eu/privacybeleid/" id="footer-privacy-link" target="_blank" rel="noopener" data-i18n="footer.privacy">Privacy policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://payltr.eu/cookiebeleid/" id="footer-cookie-link" target="_blank" rel="noopener" data-i18n="footer.cookiePolicy">Cookie policy</a>
         </div>
       </div>
       <p class="footer-disclaimer" data-i18n="footer.disclaimer">PayLTR is not a lender. Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms. Revenue share is subject to a separate partner agreement.</p>
@@ -471,7 +473,11 @@
           <button type="button" class="btn btn-cookie" id="cookie-accept-btn" data-i18n="cookie.accept">Accept all</button>
           <button type="button" class="btn btn-cookie" id="cookie-decline-btn" data-i18n="cookie.decline">Decline all</button>
         </div>
-        <a href="#pilot-form" id="cookie-privacy-link" class="cookie-privacy-link" target="_blank" rel="noopener noreferrer" data-i18n="cookie.privacy">Privacy policy</a>
+        <div class="cookie-banner-links">
+          <a href="https://payltr.eu/privacybeleid/" id="cookie-privacy-link" class="cookie-privacy-link" target="_blank" rel="noopener" data-i18n="cookie.privacy">Privacy policy</a>
+          <span class="cookie-link-sep" aria-hidden="true">·</span>
+          <a href="https://payltr.eu/cookiebeleid/" id="cookie-policy-link" class="cookie-privacy-link" target="_blank" rel="noopener" data-i18n="cookie.cookiePolicy">Cookie policy</a>
+        </div>
       </div>
     </div>
   </div>

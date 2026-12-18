@@ -8,13 +8,15 @@
  * - BOOKING_URL: Google Meet / calendar booking link
  * - GUIDE_URL: Partner guide URL
  * - PRIVACY_URL: PayLTR privacy policy URL
+ * - COOKIE_URL: PayLTR cookie policy URL
  * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (leave empty until live)
  * - GA4_ID: Google Analytics 4 Measurement ID (leave empty until live)
  */
 const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi';
 const GUIDE_URL = './guide.pdf';
-const PRIVACY_URL = 'https://PRIVACY_URL';
+const PRIVACY_URL = 'https://payltr.eu/privacybeleid/';
+const COOKIE_URL = 'https://payltr.eu/cookiebeleid/';
 const LINKEDIN_PARTNER_ID = '';
 const GA4_ID = '';
 
@@ -152,8 +154,9 @@ const GA4_ID = '';
           'We have received your details. We will contact you within one business day to plan your demo.',
         'success.bookingCta': 'Choose a time in the calendar',
         'success.guideCta': 'Get the partner guide',
-        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure',
-        'footer.privacy': 'Privacy Policy',
+        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure · KvK 98830309',
+        'footer.privacy': 'Privacy policy',
+        'footer.cookiePolicy': 'Cookie policy',
         'footer.contact': 'Contact',
         'footer.linkedin': 'LinkedIn',
         'footer.cookieSettings': 'Cookie settings',
@@ -162,7 +165,8 @@ const GA4_ID = '';
         'cookie.text': 'We use cookies to measure how the page is used and to improve our ads. You choose.',
         'cookie.accept': 'Accept all',
         'cookie.decline': 'Decline all',
-        'cookie.privacy': 'Privacy policy'
+        'cookie.privacy': 'Privacy policy',
+        'cookie.cookiePolicy': 'Cookie policy'
       },
       formStatus: {
         submitting: 'Submitting...',
@@ -308,8 +312,9 @@ const GA4_ID = '';
           'We hebben je gegevens ontvangen. We nemen binnen één werkdag contact met je op om de demo in te plannen.',
         'success.bookingCta': 'Kies een moment in de agenda',
         'success.guideCta': 'Download de partnergids',
-        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure',
+        'footer.brand': 'PayLTR | Embedded Financing & Financial Intelligence Infrastructure · KvK 98830309',
         'footer.privacy': 'Privacybeleid',
+        'footer.cookiePolicy': 'Cookiebeleid',
         'footer.contact': 'Contact',
         'footer.linkedin': 'LinkedIn',
         'footer.cookieSettings': 'Cookie-instellingen',
@@ -319,7 +324,8 @@ const GA4_ID = '';
           'We gebruiken cookies om te meten hoe de pagina wordt gebruikt en om onze advertenties te verbeteren. Jij kiest.',
         'cookie.accept': 'Alles accepteren',
         'cookie.decline': 'Alles weigeren',
-        'cookie.privacy': 'Privacybeleid'
+        'cookie.privacy': 'Privacybeleid',
+        'cookie.cookiePolicy': 'Cookiebeleid'
       },
       formStatus: {
         submitting: 'Bezig met versturen...',
@@ -732,6 +738,16 @@ const GA4_ID = '';
     var cookiePrivacyLink = document.getElementById('cookie-privacy-link');
     if (cookiePrivacyLink && hasPrivacyUrl) {
       cookiePrivacyLink.href = PRIVACY_URL.trim();
+    }
+
+    var hasCookieUrl = isRealWebUrl(COOKIE_URL, 'COOKIE_URL');
+    var cookiePolicyLink = document.getElementById('cookie-policy-link');
+    if (cookiePolicyLink && hasCookieUrl) {
+      cookiePolicyLink.href = COOKIE_URL.trim();
+    }
+    var footerCookieLink = document.getElementById('footer-cookie-link');
+    if (footerCookieLink && hasCookieUrl) {
+      footerCookieLink.href = COOKIE_URL.trim();
     }
 
     var hasGuideUrl = isRealWebUrl(GUIDE_URL, 'GUIDE_URL');

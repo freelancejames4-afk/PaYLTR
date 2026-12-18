@@ -1457,8 +1457,20 @@ body.has-cookie-banner {
   outline-offset: 2px;
 }
 
+.cookie-banner-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.cookie-link-sep {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
 .cookie-privacy-link {
-  justify-self: start;
   font-size: 0.8125rem;
   font-weight: 500;
   color: #9cb9ff;
