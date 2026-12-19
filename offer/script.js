@@ -18,7 +18,7 @@ const GUIDE_URL = './guide.pdf';
 const PRIVACY_URL = 'https://payltr.eu/privacybeleid/';
 const COOKIE_URL = 'https://payltr.eu/cookiebeleid/';
 const LINKEDIN_PARTNER_ID = '';
-const GA4_ID = '';
+const GA4_ID = 'G-RN2531S9RY';
 
 (function () {
   'use strict';
