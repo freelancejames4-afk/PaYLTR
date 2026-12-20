@@ -69,7 +69,7 @@
 
             <div class="hero-visual" id="hero-visual">
               <div class="stage-frame">
-                <div class="stage-media">
+                <div class="stage-media" id="psp-stage-media">
                   <img
                     src="./assets/dashboard-visual.jpg"
                     alt="PayLTR dashboard: a cash-flow signal and a 120-day payment pause"
@@ -81,6 +81,19 @@
                     id="dashboard-screenshot"
                   >
                   <span class="stage-label" data-i18n="card.illustrative">Illustrative</span>
+                </div>
+                <div class="ecom-stage-summary" id="ecom-stage-summary" hidden>
+                  <div class="ecom-stat-grid">
+                    <div class="ecom-stat-card">
+                      <span class="ecom-stat-value" data-i18n="ecom.stat1Value">€911 billion</span>
+                      <span class="ecom-stat-label" data-i18n="ecom.stat1Label">2025 · +7% year-on-year</span>
+                    </div>
+                    <div class="ecom-stat-card ecom-stat-card-accent">
+                      <span class="ecom-stat-value" data-i18n="ecom.stat2Value">€961 billion</span>
+                      <span class="ecom-stat-label" data-i18n="ecom.stat2Label">2026 forecast</span>
+                    </div>
+                  </div>
+                  <p class="ecom-stat-source" data-i18n="ecom.statSource">Source: [to be added]</p>
                 </div>
               </div>
             </div>
@@ -157,6 +170,21 @@
             </div>
             <h3 data-i18n="solution.card3Title">Financial Intelligence</h3>
             <p data-i18n="solution.card3Body">Extend your merchant proposition with financial insights and indicators that support better financial visibility.</p>
+          </article>
+
+          <article class="card hover-lift reveal" id="solution-card-4" hidden>
+            <div class="card-top">
+              <span class="step-index">04</span>
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="solution.card4Title">Financial intelligence</h3>
+            <p data-i18n="solution.card4Body">Financial insights that help merchants understand their financial position beyond sales figures alone.</p>
           </article>
         </div>
 
@@ -349,7 +377,8 @@
                 <input type="text" id="hp_company_url" name="hp_company_url" tabindex="-1" autocomplete="off">
               </div>
 
-              <!-- Hidden UTM and page URL fields -->
+              <!-- Hidden segment, UTM and page URL fields -->
+              <input type="hidden" id="segment" name="segment" value="psp">
               <input type="hidden" id="utm_source" name="utm_source" value="">
               <input type="hidden" id="utm_medium" name="utm_medium" value="">
               <input type="hidden" id="utm_campaign" name="utm_campaign" value="">

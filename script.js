@@ -7,6 +7,7 @@
  * - N8N_WEBHOOK_URL: Full n8n webhook URL
  * - BOOKING_URL: Google Meet / calendar booking link
  * - GUIDE_URL: Partner guide URL
+ * - GUIDE_URL_ECOM: E-commerce partner guide URL
  * - PRIVACY_URL: PayLTR privacy policy URL
  * - COOKIE_URL: PayLTR cookie policy URL
  * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (leave empty until live)
@@ -15,6 +16,7 @@
 const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi';
 const GUIDE_URL = './guide.pdf';
+const GUIDE_URL_ECOM = './guide-ecommerce.pdf';
 const PRIVACY_URL = 'https://payltr.eu/privacybeleid/';
 const COOKIE_URL = 'https://payltr.eu/cookiebeleid/';
 const LINKEDIN_PARTNER_ID = '';
@@ -25,6 +27,294 @@ const GA4_ID = 'G-RN2531S9RY';
 
   var LANG_STORAGE_KEY = 'payltr_lang';
   var currentLang = 'en';
+  var currentSegment = detectSegment();
+
+  function detectSegment() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var seg = (params.get('segment') || '').toLowerCase().trim();
+      return seg === 'ecom' ? 'ecom' : 'psp';
+    } catch (_err) {
+      return 'psp';
+    }
+  }
+
+  var ECOM_OVERRIDES = {
+    en: {
+      metaTitle: 'PayLTR | Embedded Financing for E-commerce Platforms',
+      metaDescription:
+        'European e-commerce generated €911 billion in B2C turnover in 2025, an increase of 7% year-on-year. Forecast to reach €961 billion in 2026. Offer embedded working capital inside your platform.',
+      ogTitle: 'PayLTR | Embedded Financing for E-commerce Platforms',
+      ogDescription:
+        'Give merchants more ways to finance growth through embedded working capital, flexible repayment structures, AI-powered credit assessment and financial intelligence.',
+      strings: {
+        'nav.opportunity': 'Financing gap',
+        'nav.solution': 'Solution',
+        'nav.value': 'Revenue',
+        'nav.howItWorks': 'How it works',
+        'header.cta': 'Plan a pilot call',
+        'hero.kicker': 'For e-commerce platforms',
+        'hero.headlineLead': 'Your Merchants Are Growing.',
+        'hero.headlineAccent': 'Is Their Financing Keeping Up?',
+        'hero.subhead1':
+          'European e-commerce generated €911 billion in B2C turnover in 2025, an increase of 7% year-on-year. The market is forecast to reach €961 billion in 2026.',
+        'hero.subhead2':
+          'But as commerce expands, so does the need for working capital. Inventory, supplier payments, advertising and expansion often require capital before revenue becomes available.',
+        'hero.ctaPrimary': 'Plan a pilot call',
+        'hero.ctaSecondary': 'Explore the partnership',
+        'hero.ctaGuide': 'Get the partner guide',
+        'ecom.stat1Value': '€911 billion',
+        'ecom.stat1Label': '2025 · +7% year-on-year',
+        'ecom.stat2Value': '€961 billion',
+        'ecom.stat2Label': '2026 forecast',
+        'ecom.statSource': 'Source: [to be added]',
+        'opportunity.eyebrow': '02 · Growth creates a financing gap',
+        'opportunity.heading': 'Growth creates a financing gap',
+        'opportunity.p1': 'More sales do not always mean more available cash.',
+        'opportunity.p2':
+          'As merchants grow, they need capital to purchase inventory before peak sales periods, pay suppliers and manage operational costs, invest in advertising and customer acquisition, and expand into new markets and sales channels.',
+        'opportunity.p3':
+          'For platforms supporting thousands of merchants, these financial needs represent an opportunity to deliver more value.',
+        'solution.eyebrow': '03 · The solution',
+        'solution.heading': 'Give merchants more ways to finance growth',
+        'solution.intro':
+          'Embedded financing can help bridge the gap between commercial growth and available working capital. Through PayLTR, platforms can offer:',
+        'solution.card1Title': 'Working capital',
+        'solution.card1Body':
+          'Financing options to support inventory, suppliers, marketing and expansion.',
+        'solution.card2Title': 'Flexible repayment structures',
+        'solution.card2Body':
+          'Eligible businesses may receive up to 120 days before their first repayment, with repayment terms of 12 or 24 months depending on the product.',
+        'solution.card3Title': 'AI-powered credit assessment',
+        'solution.card3Body': 'Data-driven assessment based on relevant financial information.',
+        'solution.card4Title': 'Financial intelligence',
+        'solution.card4Body':
+          'Financial insights that help merchants understand their financial position beyond sales figures alone.',
+        'solution.closing':
+          'Merchants need financing options that consider their broader financial position, not just sales volume.',
+        'value.eyebrow': '04 · The commercial value',
+        'value.heading': 'Turn merchant relationships into new revenue opportunities',
+        'value.card1Title': 'Additional income',
+        'value.card1Body': 'Earn an agreed share of qualifying financing revenue.',
+        'value.card2Title': 'Higher merchant value',
+        'value.card2Body': 'Support merchants beyond their core commerce activities.',
+        'value.card3Title': 'Stronger retention',
+        'value.card3Body': 'Build a broader and more relevant platform proposition.',
+        'value.card4Title': 'New differentiation',
+        'value.card4Body': 'Extend commerce capabilities into financial services.',
+        'value.closing':
+          'The commercial model can scale with merchant adoption and successful financing activity.',
+        'value.cta': 'Plan a pilot call',
+        'financing.eyebrow': '05 · Financing at a glance',
+        'financing.heading': 'Existing financing models have limitations.',
+        'financing.colFeature': 'Aspect',
+        'financing.colProposition': 'Overview',
+        'financing.row1Label': 'Traditional financing',
+        'financing.row1Value': 'Can involve lengthy processes and extensive documentation.',
+        'financing.row2Label': 'Merchant Cash Advances',
+        'financing.row2Value':
+          'Offer faster access to capital, but revenue-linked repayments can reduce the cash available for operations and reinvestment.',
+        'financing.row3Label': 'Payment deferral',
+        'financing.row3Value': 'Up to 120 days before the first repayment for eligible businesses',
+        'financing.row4Label': 'Repayment terms',
+        'financing.row4Value': '12 or 24 months, depending on the product',
+        'financing.row5Label': 'Credit assessment',
+        'financing.row5Value': 'AI-powered, data-driven assessment based on relevant financial information',
+        'financing.note':
+          'Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms.',
+        'how.eyebrow': '06 · How embedded finance helps',
+        'how.heading': 'Embedded financial services create an additional commercial layer.',
+        'how.step1Title': 'Working capital needs',
+        'how.step1Body':
+          'Inventory, supplier payments, advertising and expansion often require capital before revenue becomes available.',
+        'how.step2Title': 'Beyond sales figures',
+        'how.step2Body':
+          'Bridge the gap with data-driven assessment and financial insights beyond sales figures alone.',
+        'how.step3Title': 'Revenue sharing',
+        'how.step3Body':
+          'Participate in the value generated through financial services with an agreed revenue share.',
+        'how.closing':
+          'Instead of relying exclusively on subscriptions, transaction fees or software revenue, platforms can participate in the value generated through financial services.',
+        'pilot.eyebrow': '07 · Extend your platform',
+        'pilot.heading': 'Extend your platform beyond commerce',
+        'pilot.p1':
+          'Your platform already supports how merchants operate and grow. The next opportunity is to support how they finance that growth.',
+        'pilot.p2':
+          'PayLTR provides the embedded financial infrastructure behind that opportunity without requiring your platform to become a lender or build its own lending operation.',
+        'pilot.cta': 'Plan a pilot call',
+        'form.eyebrow': '08 · Get started',
+        'form.heading': 'Extend your platform beyond commerce.',
+        'form.lead1':
+          'Your platform already supports how merchants operate and grow. Give them more ways to finance that growth.',
+        'form.lead2': 'Plan a pilot call with PayLTR.',
+        'form.submit': 'Plan a pilot call',
+        'success.body':
+          'We have received your details. We will contact you within one business day to plan your pilot call.',
+        'success.guideCta': 'Get the partner guide',
+        'footer.disclaimer':
+          'PayLTR is not a lender. Financing is provided by financing partners and is subject to eligibility, assessment, approval and applicable terms. Partner revenue is subject to a separate agreement.'
+      }
+    },
+    nl: {
+      metaTitle: 'PayLTR | Embedded Financiering voor E-commerceplatforms',
+      metaDescription:
+        'Europese e-commerce genereerde €911 miljard B2C-omzet in 2025, een stijging van 7% jaar-op-jaar. Prognose voor 2026: €961 miljard. Bied embedded werkkapitaal binnen je platform.',
+      ogTitle: 'PayLTR | Embedded Financiering voor E-commerceplatforms',
+      ogDescription:
+        'Geef merchants meer manieren om groei te financieren met embedded werkkapitaal, flexibele terugbetalingsstructuren, AI-gedreven kredietbeoordeling en financiële intelligentie.',
+      strings: {
+        'nav.opportunity': 'Financieringskloof',
+        'nav.solution': 'Oplossing',
+        'nav.value': 'Omzet',
+        'nav.howItWorks': 'Zo werkt het',
+        'header.cta': 'Plan een pilotgesprek',
+        'hero.kicker': 'Voor e-commerceplatforms',
+        'hero.headlineLead': 'Jouw merchants groeien.',
+        'hero.headlineAccent': 'Groeit hun financiering mee?',
+        'hero.subhead1':
+          'Europese e-commerce genereerde in 2025 €911 miljard aan B2C-omzet, een stijging van 7% jaar-op-jaar. Naar verwachting bereikt de markt €961 miljard in 2026.',
+        'hero.subhead2':
+          'Maar naarmate de handel groeit, groeit ook de behoefte aan werkkapitaal. Voorraad, leveranciersbetalingen, advertenties en uitbreiding vragen vaak om kapitaal voordat de omzet binnenkomt.',
+        'hero.ctaPrimary': 'Plan een pilotgesprek',
+        'hero.ctaSecondary': 'Ontdek het partnership',
+        'hero.ctaGuide': 'Download de partnergids',
+        'ecom.stat1Value': '€911 miljard',
+        'ecom.stat1Label': '2025 · +7% jaar-op-jaar',
+        'ecom.stat2Value': '€961 miljard',
+        'ecom.stat2Label': 'Prognose 2026',
+        'ecom.statSource': 'Bron: [nog toe te voegen]',
+        'opportunity.eyebrow': '02 · Groei creëert een financieringskloof',
+        'opportunity.heading': 'Groei creëert een financieringskloof',
+        'opportunity.p1': 'Meer omzet betekent niet altijd meer beschikbaar cash.',
+        'opportunity.p2':
+          'Terwijl merchants groeien, hebben ze kapitaal nodig om voorraad in te kopen voor piekperiodes, leveranciers te betalen en operationele kosten te beheren, te investeren in advertenties en klantacquisitie, en uit te breiden naar nieuwe markten en verkoopkanalen.',
+        'opportunity.p3':
+          'Voor platforms die duizenden merchants ondersteunen, vormen deze financiële behoeften een kans om meer waarde te leveren.',
+        'solution.eyebrow': '03 · De oplossing',
+        'solution.heading': 'Geef merchants meer manieren om groei te financieren',
+        'solution.intro':
+          'Embedded financiering helpt de kloof te overbruggen tussen commerciële groei en beschikbaar werkkapitaal. Via PayLTR kunnen platforms het volgende aanbieden:',
+        'solution.card1Title': 'Werkkapitaal',
+        'solution.card1Body':
+          'Financieringsopties ter ondersteuning van voorraad, leveranciers, marketing en uitbreiding.',
+        'solution.card2Title': 'Flexibele terugbetalingsstructuren',
+        'solution.card2Body':
+          'Geschikte bedrijven kunnen tot 120 dagen krijgen voor hun eerste aflossing, met looptijden van 12 of 24 maanden afhankelijk van het product.',
+        'solution.card3Title': 'AI-gedreven kredietbeoordeling',
+        'solution.card3Body': 'Datagedreven beoordeling op basis van relevante financiële informatie.',
+        'solution.card4Title': 'Financiële intelligentie',
+        'solution.card4Body':
+          'Financiële inzichten die merchants helpen hun financiële positie te begrijpen, verder dan alleen verkoopcijfers.',
+        'solution.closing':
+          'Merchants hebben financieringsopties nodig die kijken naar hun bredere financiële positie, niet alleen naar omzetvolume.',
+        'value.eyebrow': '04 · De commerciële waarde',
+        'value.heading': 'Zet merchantrelaties om in nieuwe omzetkansen',
+        'value.card1Title': 'Extra inkomsten',
+        'value.card1Body': 'Verdien een afgesproken deel van kwalificerende financieringsomzet.',
+        'value.card2Title': 'Hogere merchantwaarde',
+        'value.card2Body': 'Ondersteun merchants verder dan hun kernactiviteiten in commerce.',
+        'value.card3Title': 'Sterkere retentie',
+        'value.card3Body': 'Bouw aan een bredere en relevantere platformpropositie.',
+        'value.card4Title': 'Nieuwe differentiatie',
+        'value.card4Body': 'Breid commerce-mogelijkheden uit naar financiële diensten.',
+        'value.closing':
+          'Het commerciële model kan meegroeien met merchantadoptie en succesvolle financieringsactiviteit.',
+        'value.cta': 'Plan een pilotgesprek',
+        'financing.eyebrow': '05 · Financiering in één oogopslag',
+        'financing.heading': 'Bestaande financieringsmodellen hebben beperkingen.',
+        'financing.colFeature': 'Aspect',
+        'financing.colProposition': 'Overzicht',
+        'financing.row1Label': 'Traditionele financiering',
+        'financing.row1Value': 'Kan lange trajecten en uitgebreide documentatie vragen.',
+        'financing.row2Label': 'Merchant Cash Advances',
+        'financing.row2Value':
+          'Bieden sneller toegang tot kapitaal, maar omzetgekoppelde aflossingen kunnen het beschikbare cash voor operaties en herinvesteringen verlagen.',
+        'financing.row3Label': 'Uitstel van betaling',
+        'financing.row3Value': 'Tot 120 dagen voor de eerste aflossing voor geschikte bedrijven',
+        'financing.row4Label': 'Looptijden',
+        'financing.row4Value': '12 of 24 maanden, afhankelijk van het product',
+        'financing.row5Label': 'Kredietbeoordeling',
+        'financing.row5Value': 'AI-gedreven, datagedreven beoordeling op basis van relevante financiële informatie',
+        'financing.note':
+          'Financiering wordt verstrekt door financieringspartners en is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende voorwaarden.',
+        'how.eyebrow': '06 · Hoe embedded finance helpt',
+        'how.heading': 'Embedded financiële diensten creëren een extra commerciële laag.',
+        'how.step1Title': 'Werkkapitaalbehoefte',
+        'how.step1Body':
+          'Voorraad, leveranciersbetalingen, advertenties en uitbreiding vragen vaak om kapitaal voordat de omzet binnenkomt.',
+        'how.step2Title': 'Verder dan verkoopcijfers',
+        'how.step2Body':
+          'Overbrug de kloof met datagedreven beoordeling en financiële inzichten, verder dan alleen verkoopcijfers.',
+        'how.step3Title': 'Revenue share',
+        'how.step3Body':
+          'Deel mee in de waarde die via financiële diensten ontstaat met een afgesproken omzetdeling.',
+        'how.closing':
+          'In plaats van uitsluitend te leunen op abonnementen, transactiekosten of softwareomzet, kunnen platforms meedelen in de waarde die via financiële diensten ontstaat.',
+        'pilot.eyebrow': '07 · Breid je platform uit',
+        'pilot.heading': 'Breid je platform uit voorbij commerce',
+        'pilot.p1':
+          'Jouw platform ondersteunt al hoe merchants werken en groeien. De volgende kans is om te ondersteunen hoe zij die groei financieren.',
+        'pilot.p2':
+          'PayLTR levert de embedded financiële infrastructuur achter die kans, zonder dat jouw platform zelf kredietverstrekker hoeft te worden of een eigen kredietoperatie hoeft te bouwen.',
+        'pilot.cta': 'Plan een pilotgesprek',
+        'form.eyebrow': '08 · Aan de slag',
+        'form.heading': 'Breid je platform uit voorbij commerce.',
+        'form.lead1':
+          'Jouw platform ondersteunt al hoe merchants werken en groeien. Geef ze meer manieren om die groei te financieren.',
+        'form.lead2': 'Plan een pilotgesprek met PayLTR.',
+        'form.submit': 'Plan een pilotgesprek',
+        'success.body':
+          'We hebben je gegevens ontvangen. We nemen binnen één werkdag contact met je op om je pilotgesprek in te plannen.',
+        'success.guideCta': 'Download de partnergids',
+        'footer.disclaimer':
+          'PayLTR is geen kredietverstrekker. Financiering wordt verstrekt door financieringspartners en is onder voorbehoud van geschiktheid, beoordeling, goedkeuring en geldende voorwaarden. Partneromzet is onderworpen aan een afzonderlijke overeenkomst.'
+      }
+    }
+  };
+
+  function getActiveDict(lang) {
+    var base = TRANSLATIONS[lang];
+    if (currentSegment !== 'ecom') {
+      return base;
+    }
+    var override = ECOM_OVERRIDES[lang];
+    return {
+      metaTitle: override.metaTitle,
+      metaDescription: override.metaDescription,
+      ogTitle: override.ogTitle,
+      ogDescription: override.ogDescription,
+      brandAriaLabel: base.brandAriaLabel,
+      navAriaLabel: base.navAriaLabel,
+      langSwitchAriaLabel: base.langSwitchAriaLabel,
+      dashboardAlt: base.dashboardAlt,
+      cookieDialogAriaLabel: base.cookieDialogAriaLabel,
+      decimalSeparator: base.decimalSeparator,
+      strings: Object.assign({}, base.strings, override.strings),
+      formStatus: base.formStatus
+    };
+  }
+
+  function applySegmentLayout() {
+    var isEcom = currentSegment === 'ecom';
+    var pspStage = document.getElementById('psp-stage-media');
+    var ecomStage = document.getElementById('ecom-stage-summary');
+    if (pspStage) pspStage.hidden = isEcom;
+    if (ecomStage) ecomStage.hidden = !isEcom;
+
+    var solutionCard4 = document.getElementById('solution-card-4');
+    if (solutionCard4) {
+      solutionCard4.hidden = !isEcom;
+      var solutionGrid = solutionCard4.parentElement;
+      if (solutionGrid) {
+        solutionGrid.classList.toggle('is-ecom-4col', isEcom);
+      }
+    }
+
+    var segmentInput = document.getElementById('segment');
+    if (segmentInput) {
+      segmentInput.value = currentSegment;
+    }
+  }
 
   var TRANSLATIONS = {
     en: {
@@ -445,7 +735,7 @@ const GA4_ID = 'G-RN2531S9RY';
       writeStoredLang(lang);
     }
 
-    var dict = TRANSLATIONS[lang];
+    var dict = getActiveDict(lang);
     document.documentElement.lang = lang;
     document.title = dict.metaTitle;
 
@@ -723,6 +1013,11 @@ const GA4_ID = 'G-RN2531S9RY';
     if (pageUrlInput) {
       pageUrlInput.value = window.location.href;
     }
+
+    var segmentInput = document.getElementById('segment');
+    if (segmentInput) {
+      segmentInput.value = currentSegment;
+    }
   }
 
   function updateConditionalLinks() {
@@ -750,12 +1045,14 @@ const GA4_ID = 'G-RN2531S9RY';
       footerCookieLink.href = COOKIE_URL.trim();
     }
 
-    var hasGuideUrl = isRealWebUrl(GUIDE_URL, 'GUIDE_URL');
+    var activeGuideUrl = currentSegment === 'ecom' ? GUIDE_URL_ECOM : GUIDE_URL;
+    var activeGuideToken = currentSegment === 'ecom' ? 'GUIDE_URL_ECOM' : 'GUIDE_URL';
+    var hasGuideUrl = isRealWebUrl(activeGuideUrl, activeGuideToken);
     var heroGuideLink = document.getElementById('hero-guide-link');
     if (heroGuideLink) {
       heroGuideLink.hidden = !hasGuideUrl;
       if (hasGuideUrl) {
-        heroGuideLink.href = GUIDE_URL.trim();
+        heroGuideLink.href = activeGuideUrl.trim();
       }
     }
 
@@ -774,7 +1071,7 @@ const GA4_ID = 'G-RN2531S9RY';
     if (successGuideLink) {
       successGuideLink.hidden = !hasGuideUrl;
       if (hasGuideUrl) {
-        successGuideLink.href = GUIDE_URL.trim();
+        successGuideLink.href = activeGuideUrl.trim();
       }
     }
 
@@ -1019,6 +1316,7 @@ const GA4_ID = 'G-RN2531S9RY';
       utm_campaign: (formData.get('utm_campaign') || '').toString(),
       utm_content: (formData.get('utm_content') || '').toString(),
       page_url: (formData.get('page_url') || '').toString(),
+      segment: (formData.get('segment') || currentSegment).toString(),
       taal: currentLang,
       timestamp: new Date().toISOString(),
       source: 'payltr.eu/offer'
@@ -1092,7 +1390,7 @@ const GA4_ID = 'G-RN2531S9RY';
         window.setTimeout(function () {
           isSubmittingState = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = TRANSLATIONS[currentLang].strings['form.submit'];
+          submitBtn.textContent = getActiveDict(currentLang).strings['form.submit'];
           showSuccessState(form, successPanel);
         }, 250);
         return;
@@ -1149,13 +1447,14 @@ const GA4_ID = 'G-RN2531S9RY';
         .finally(function () {
           isSubmittingState = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = TRANSLATIONS[currentLang].strings['form.submit'];
+          submitBtn.textContent = getActiveDict(currentLang).strings['form.submit'];
         });
     });
   }
 
   function bootstrap() {
     runSafe(initForm);
+    runSafe(applySegmentLayout);
     runSafe(initLanguageSwitcher);
     runSafe(function () {
       var initialLang = detectInitialLang();
