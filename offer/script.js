@@ -13,7 +13,7 @@
  * - LINKEDIN_PARTNER_ID: LinkedIn Insight Tag Partner ID (leave empty until live)
  * - GA4_ID: Google Analytics 4 Measurement ID (leave empty until live)
  */
-const N8N_WEBHOOK_URL = 'https://paltr.app.n8n.cloud/webhook/payltr-offer-lead';
+const N8N_WEBHOOK_URL = 'https://n8n-production-36bf0e29.up.railway.app/webhook/payltr-offer-lead';
 const BOOKING_URL = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2BDyl6BbZUue_w6zb0T-70NchiQLkUYSJTHeGV9MMaiSe5fhrflj9ogFi2HsU3upRTceijLjwi';
 const GUIDE_URL = './guide.pdf';
 const GUIDE_URL_ECOM = './guide-ecommerce.pdf';
@@ -33,7 +33,7 @@ const GA4_ID = 'G-RN2531S9RY';
     try {
       var params = new URLSearchParams(window.location.search);
       var seg = (params.get('segment') || '').toLowerCase().trim();
-      return seg === 'ecom' ? 'ecom' : 'psp';
+      return seg === 'ecom' || seg === 'ecommerce' ? 'ecommerce' : 'psp';
     } catch (_err) {
       return 'psp';
     }
@@ -274,7 +274,7 @@ const GA4_ID = 'G-RN2531S9RY';
 
   function getActiveDict(lang) {
     var base = TRANSLATIONS[lang];
-    if (currentSegment !== 'ecom') {
+    if (currentSegment !== 'ecommerce') {
       return base;
     }
     var override = ECOM_OVERRIDES[lang];
@@ -295,7 +295,7 @@ const GA4_ID = 'G-RN2531S9RY';
   }
 
   function applySegmentLayout() {
-    var isEcom = currentSegment === 'ecom';
+    var isEcom = currentSegment === 'ecommerce';
     var pspStage = document.getElementById('psp-stage-media');
     var ecomStage = document.getElementById('ecom-stage-summary');
     if (pspStage) pspStage.hidden = isEcom;
@@ -437,6 +437,9 @@ const GA4_ID = 'G-RN2531S9RY';
         'form.consentPrefix': 'I agree that PayLTR may contact me and process my details in accordance with the ',
         'form.consentLink': 'privacy policy',
         'form.consentSuffix': '.',
+        'form.agreementPrefix': 'I accept the ',
+        'form.agreementLink': 'PayLTR Partner Agreement',
+        'form.agreementSuffix': '.',
         'form.submit': 'Plan a demo',
         'form.footnote': '',
         'success.heading': 'Thank you!',
@@ -471,7 +474,8 @@ const GA4_ID = 'G-RN2531S9RY';
           websiteInvalid: 'Please enter a valid website.',
           platformRequired: 'Please select your platform type.',
           merchantsRequired: 'Please select an estimate.',
-          consentRequired: 'Please accept the privacy policy.'
+          consentRequired: 'Please accept the privacy policy.',
+          agreementRequired: 'Please accept the PayLTR Partner Agreement.'
         }
       }
     },
@@ -595,6 +599,9 @@ const GA4_ID = 'G-RN2531S9RY';
         'form.consentPrefix': 'Ik ga ermee akkoord dat PayLTR contact met mij opneemt en mijn gegevens verwerkt volgens het ',
         'form.consentLink': 'privacybeleid',
         'form.consentSuffix': '.',
+        'form.agreementPrefix': 'Ik accepteer de ',
+        'form.agreementLink': 'PayLTR Partnerovereenkomst',
+        'form.agreementSuffix': '.',
         'form.submit': 'Plan een demo',
         'form.footnote': 'Afmelden kan altijd.',
         'success.heading': 'Bedankt!',
@@ -630,7 +637,8 @@ const GA4_ID = 'G-RN2531S9RY';
           websiteInvalid: 'Vul een geldige website in.',
           platformRequired: 'Kies je type platform.',
           merchantsRequired: 'Maak een schatting.',
-          consentRequired: 'Ga akkoord met het privacybeleid.'
+          consentRequired: 'Ga akkoord met het privacybeleid.',
+          agreementRequired: 'Accepteer de PayLTR Partnerovereenkomst.'
         }
       }
     }
@@ -1045,8 +1053,8 @@ const GA4_ID = 'G-RN2531S9RY';
       footerCookieLink.href = COOKIE_URL.trim();
     }
 
-    var activeGuideUrl = currentSegment === 'ecom' ? GUIDE_URL_ECOM : GUIDE_URL;
-    var activeGuideToken = currentSegment === 'ecom' ? 'GUIDE_URL_ECOM' : 'GUIDE_URL';
+    var activeGuideUrl = currentSegment === 'ecommerce' ? GUIDE_URL_ECOM : GUIDE_URL;
+    var activeGuideToken = currentSegment === 'ecommerce' ? 'GUIDE_URL_ECOM' : 'GUIDE_URL';
     var hasGuideUrl = isRealWebUrl(activeGuideUrl, activeGuideToken);
     var heroGuideLink = document.getElementById('hero-guide-link');
     if (heroGuideLink) {
@@ -1294,6 +1302,13 @@ const GA4_ID = 'G-RN2531S9RY';
       setFieldError('akkoord', '');
     }
 
+    var agreementEl = document.getElementById('akkoord_overeenkomst');
+    if (!agreementEl || !agreementEl.checked) {
+      fail('akkoord_overeenkomst', 'agreementRequired');
+    } else {
+      setFieldError('akkoord_overeenkomst', '');
+    }
+
     if (firstInvalidField) {
       firstInvalidField.focus();
     }
@@ -1311,6 +1326,7 @@ const GA4_ID = 'G-RN2531S9RY';
       type_platform: (formData.get('type_platform') || '').toString(),
       aantal_klanten: (formData.get('aantal_klanten') || '').toString(),
       akkoord: Boolean(formData.get('akkoord')),
+      akkoord_overeenkomst: Boolean(formData.get('akkoord_overeenkomst')),
       utm_source: (formData.get('utm_source') || '').toString(),
       utm_medium: (formData.get('utm_medium') || '').toString(),
       utm_campaign: (formData.get('utm_campaign') || '').toString(),
@@ -1345,7 +1361,8 @@ const GA4_ID = 'G-RN2531S9RY';
       'website',
       'type_platform',
       'aantal_klanten',
-      'akkoord'
+      'akkoord',
+      'akkoord_overeenkomst'
     ];
 
     liveFieldIds.forEach(function (fieldId) {

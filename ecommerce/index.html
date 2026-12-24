@@ -405,6 +405,14 @@
                 <p class="field-error" id="akkoord-error" role="alert"></p>
               </div>
 
+              <div class="field-group checkbox-group">
+                <label class="checkbox-label" for="akkoord_overeenkomst">
+                  <input type="checkbox" id="akkoord_overeenkomst" name="akkoord_overeenkomst" required aria-describedby="akkoord_overeenkomst-error">
+                  <span><span data-i18n="form.agreementPrefix">I accept the </span><a href="https://payltr.eu/partners/agreement" id="agreement-link" target="_blank" rel="noopener" data-i18n="form.agreementLink">PayLTR Partner Agreement</a><span data-i18n="form.agreementSuffix">.</span> <span class="required-mark" aria-hidden="true">*</span></span>
+                </label>
+                <p class="field-error" id="akkoord_overeenkomst-error" role="alert"></p>
+              </div>
+
               <div class="form-alert form-alert-error" id="form-error-banner" role="alert" hidden></div>
 
               <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submit-btn" data-i18n="form.submit">Plan a demo</button>
